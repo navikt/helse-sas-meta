@@ -37,6 +37,8 @@ Disse skillene er hentet fra [mattpocock/skills](https://github.com/mattpocock/s
 
 Specer og tickets er GitHub-issues i `navikt/sas-issues`, som er eneste kilde til innhold, status og avhengigheter. En spec har labelene `spec-issue` og `epic:<spec-slug>`, og ticketene fra den har `spec-ticket` og `epic:<spec-slug>` og er sub-issues av specen. Se `docs/agents/issue-tracker.md`.
 
+`navikt/sas-issues` er issue-trackeren for alle repoene, både sas-meta og de klonede app-repoene. Et issuenummer betyr derfor alltid et issue i `navikt/sas-issues`. Utenfor `navikt/sas-issues` skriver du det som `navikt/sas-issues#<n>`, også i svar til brukeren, i commit-meldinger og i PR-er. En bar `#<n>` lenker til repoet du står i.
+
 ### Faser
 
 Når du snakker om fasene i en epic, bruk både nummer og navn, for eksempel «fase 2 (Verifisering)». Hvis specen ikke gir fasene navn, bruker du bare nummeret. Navnene står i seksjonen `## Faser` i specen.

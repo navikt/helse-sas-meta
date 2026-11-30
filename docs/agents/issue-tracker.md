@@ -86,7 +86,7 @@ Delete this section when `gh issue list -R navikt/sas-issues --label mangler-avk
 
 Link to a spec issue from a ticket with `#<n>`. Link from a spec issue to ADRs and `GLOSSARY.md` in sas-meta with full URLs, for example `https://github.com/navikt/helse-sas-meta/blob/main/docs/adr/<adr>.md`. Relative links don't work across repos.
 
-Outside `navikt/sas-issues`, write `navikt/sas-issues#<n>`, never a bare `#<n>`. This applies to replies to the user, commit messages and PRs in the app repos. A bare `#<n>` links to the repo you are in, for example `navikt/helse-sas-meta` or `navikt/sp-dbt`.
+Outside `navikt/sas-issues`, reference issues as described under «Issue tracker» in `AGENTS.md`.
 
 ## Migrated specs and tickets
 
