@@ -92,11 +92,6 @@ describe:
 build:
     @meta --exclude . exec -- sh -c 'if test -f ./gradlew; then ./gradlew -q build; fi'
 
-# skriver avhengighetene til hvert Gradle-prosjekt til gradle_deps.txt i repoet
-[group('Verktøy')]
-deps:
-    @meta --parallel --exclude . exec "{{ justfile_directory() }}/.bin/gradle_deps.sh"
-
 # sletter GitHub-secreten NAIS_DEPLOY_APIKEY i alle repoene
 [group('Verktøy')]
 remove-deploy-key:
