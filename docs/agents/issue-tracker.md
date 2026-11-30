@@ -51,6 +51,17 @@ Create the type labels once if they don't exist: `gh label create "avklaring:<ty
 
 The old label `mangler-avklaring` with a `## Må avklares` section on the ticket itself is being migrated to avklaringer. Don't use it on new issues.
 
+### Migrate mangler-avklaring
+
+Delete this section when `gh issue list -R navikt/sas-issues --label mangler-avklaring --state open` is empty. Migrate one epic, or one issue without an epic, at a time, with the user's approval:
+
+1. Read every open issue in the epic labelled `mangler-avklaring`, its `## Må avklares` section, and the spec. Merge questions that several tickets wait on into one avklaring, and reuse an open avklaring that already asks the question.
+2. Propose the avklaringer: title, type, the tickets each blocks, and the spec passages it comes from. The user approves and names who answers; `docs/agents/team.json` has no roles, so don't guess.
+3. Create each avklaring from the `<avklaring-template>` in `.github/skills/to-tickets/SKILL.md`, as under **Create** above. An issue without an epic gets an avklaring without `epic:` and `--parent`.
+4. On each ticket: `--add-blocked-by` every avklaring it waits on and `--remove-label mangler-avklaring`, delete the `## Må avklares` section, and add the avklaringer to **Blokkeres av**. Replace other references to the old questions in the body, for example in **Repo** or the acceptance criteria, with links to the avklaring.
+5. In the spec, link each migrated question to its avklaring (`Avklares i #<n>.`) without rewriting the question.
+6. Verify with `gh api repos/navikt/sas-issues/issues/<ticket>/dependencies/blocked_by` and by checking that no issue in the epic has the old label.
+
 ## Ticket status
 
 - **mangler avklaring**: an open avklaring (labelled `avklaring:<type>`), or an unmigrated issue labelled `mangler-avklaring`.
