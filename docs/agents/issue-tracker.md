@@ -32,11 +32,31 @@ gh label create "epic:<spec-slug>" -R navikt/sas-issues --color 5319e7 --descrip
 
 Issues that don't come from a spec get none of these labels.
 
+## Avklaringer
+
+An **avklaring** is an issue holding one open decision or question that blocks one or more tickets. It has exactly one type label, after the discipline that must answer:
+
+- **`avklaring:teknisk`**
+- **`avklaring:design`**
+- **`avklaring:juridisk`**
+- **`avklaring:fag`**
+
+An avklaring from a spec also gets `epic:<spec-slug>` and becomes a sub-issue of the spec, but never `spec-ticket`. Every ticket waiting on the answer is blocked by it through a native dependency, so one avklaring can gate several tickets, also across epics. sas-epics lists the open avklaringer per type on its front page.
+
+- **Create**: `gh issue create -R navikt/sas-issues --title "Avklare: ..." --body-file - --label "avklaring:<type>" --label "epic:<spec-slug>" --parent <spec>`, then `gh issue edit <ticket> -R navikt/sas-issues --add-blocked-by <avklaring>` for each waiting ticket.
+- **List the open ones**: `gh issue list -R navikt/sas-issues --search "label:avklaring:teknisk,avklaring:design,avklaring:juridisk,avklaring:fag" --state open`.
+- **Answer**: post the decision with `gh issue comment <n> -R navikt/sas-issues --body "..."`, update the spec if the answer changes it, then `gh issue close <n> -R navikt/sas-issues`. The blocked tickets need no edit: they unblock when the avklaring closes.
+
+Create the type labels once if they don't exist: `gh label create "avklaring:<type>" -R navikt/sas-issues --color d93f0b --description "Avklaring: <type>"`.
+
+The old label `mangler-avklaring` with a `## Må avklares` section on the ticket itself is being migrated to avklaringer. Don't use it on new issues.
+
 ## Ticket status
 
-- **mangler avklaring**: open and labelled `mangler-avklaring`, whether or not it is assigned or blocked. Use the label when a decision or question must be settled before the ticket can be built, and list what needs settling in a `## Må avklares` section in the body. Remove the label once it is settled: `gh issue edit <n> -R navikt/sas-issues --remove-label mangler-avklaring`.
+- **mangler avklaring**: an open avklaring (labelled `avklaring:<type>`), or an unmigrated issue labelled `mangler-avklaring`.
 - **klar**: open, no assignee, and no open blockers.
 - **pågår**: open and assigned (`gh issue edit <n> -R navikt/sas-issues --add-assignee @me`).
+- **blokkert**: open, no assignee, and at least one open blocker, an avklaring or a ticket.
 - **ferdig**: closed.
 
 ## Conventions

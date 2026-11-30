@@ -43,6 +43,8 @@ Break the work into **tracer bullet** tickets.
 
 Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
 
+When a ticket depends on a decision or question the conversation left open, draft an **avklaring** for it: its own issue that blocks every ticket waiting on the answer. One avklaring per question, shared by all the tickets it gates. Give it one type: `teknisk`, `design`, `juridisk` or `fag`, after who has to answer. Never draft an avklaring for a question you can answer from the spec, the code or the ADRs. Before drafting, look for an open avklaring that already asks the same question (`gh issue list -R navikt/sas-issues --search "label:avklaring:teknisk,avklaring:design,avklaring:juridisk,avklaring:fag" --state open`) and reuse it as a blocker.
+
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory, per app repo), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
 
 ### 4. Quiz the user
@@ -53,10 +55,13 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 - **Blocked by**: which other tickets (if any) must complete first
 - **What it delivers**: the end-to-end behaviour this ticket makes work
 
+List the avklaringer separately, each with its type, the question and the tickets it blocks.
+
 Ask the user:
 
 - Does the granularity feel right? (too coarse / too fine)
-- Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
+- Are the blocking edges correct: does each ticket only depend on tickets and avklaringer that genuinely gate it?
+- Does each avklaring have the right type, and is the question one only that discipline can answer?
 - Should any tickets be merged or split further?
 
 Iterate until the user approves the breakdown.
@@ -107,8 +112,32 @@ Body:
 
 </issue-template>
 
-Status is not a line in the body. An open issue without an assignee is `klar`, an assigned open issue is `pågår`, and a closed issue is `ferdig`.
+Status is not a line in the body. An open issue without an assignee is `klar`, an assigned open issue is `pågår`, and a closed issue is `ferdig`. A ticket blocked by an open avklaring is `blokkert` like any other blocked ticket; the graph shows what it waits on.
 
-If a ticket depends on a decision or question that the conversation left open, add the label `mangler-avklaring` (`--label mangler-avklaring`) and list what needs settling in a `## Må avklares` section at the end of the body. The ticket then counts as `mangler avklaring` until someone removes the label. Never use the label for questions you can answer from the spec, the code or the ADRs.
+Publish each avklaring before the tickets it blocks, with the label `avklaring:<type>` instead of `spec-ticket`. From a spec it also gets `epic:<spec-slug>` and becomes a sub-issue of the spec. Add it to each blocked ticket's `--blocked-by` and **Blokkeres av** line. Never use the old label `mangler-avklaring` or a `## Må avklares` section on new tickets.
+
+<avklaring-template>
+
+Title: `Avklare: <spørsmålet, kort>`
+
+Body:
+
+**Spec:** as in the ticket template.
+
+**Fase:** the lowest phase among the tickets it blocks, so the graph places it there. Omit this line when the spec has no phases.
+
+**Hvem svarer:** the people who must answer, named as in `docs/agents/team.json` with their role in the question, for example `Øystein Espedal (@oystein-espedal), jurist`. Write the role alone when the conversation named no one.
+
+**Blokkerer:** the tickets waiting on the answer, for example `#14, #15`.
+
+## Spørsmål
+
+What must be decided, and the options the conversation considered.
+
+## Hvorfor det trengs
+
+What the tickets cannot build until the answer is known.
+
+</avklaring-template>
 
 Avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
