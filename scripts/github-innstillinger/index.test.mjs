@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { forventetForRepo, planleggPatch, sammenlign } from './github-innstillinger.mjs'
+import { forventetForRepo, planleggPatch, sammenlign } from './index.mjs'
 
 const forventet = {
     repo: { archived: false, has_issues: false, has_projects: false, has_wiki: false },

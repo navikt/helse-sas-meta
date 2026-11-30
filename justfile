@@ -9,7 +9,7 @@ default:
 # puller alle repoene og viser nye commits siden forrige `just pull`
 [group('Git')]
 pull:
-    @{{ justfile_directory() }}/pull-and-describe.sh
+    @{{ justfile_directory() }}/scripts/pull-and-describe.sh
 
 # puller alle repoene uten utskrift, bortsett fra hvilke som feilet
 [group('Git')]
@@ -80,7 +80,7 @@ list-prs-opprettet-i-dag:
 # henter repoene til team-sas fra GitHub og oppdaterer .meta.yaml, .gitignore og settings.gradle
 [group('Verktøy')]
 oppdater-metaoppsett:
-    @{{ justfile_directory() }}/oppdater_metaoppsett.sh
+    @{{ justfile_directory() }}/scripts/oppdater-metaoppsett.sh
 
 # viser GitHub-beskrivelsen til alle repoene
 [group('Verktøy')]

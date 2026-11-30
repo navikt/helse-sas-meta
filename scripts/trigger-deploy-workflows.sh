@@ -13,15 +13,15 @@
 # Før du kjører:
 #   Skriptet ser bare repoer som er sjekket ut lokalt, og leser workflow-filene slik de ligger lokalt.
 #   Sjekk derfor at det ikke har kommet nye repoer siden sist, og at alt er oppdatert:
-#     ./oppdater_metaoppsett.sh   # henter repoer der tbd er owner inn i .meta.yaml
+#     scripts/oppdater-metaoppsett.sh # henter repoer der tbd er owner inn i .meta.yaml
 #     meta git update             # cloner nye repoer
 #     meta git pull               # oppdaterer workflow-filene
 #   Kjør så med --dry-run og se over listen før du trigger.
 #
 # Bruk (fra hvor som helst):
-#   .bin/trigger-deploy-workflows.sh            # viser hva som trigges og ber om bekreftelse
-#   .bin/trigger-deploy-workflows.sh --dry-run  # viser bare hva som ville blitt trigget
-#   .bin/trigger-deploy-workflows.sh --yes      # trigger uten å spørre
+#   scripts/trigger-deploy-workflows.sh            # viser hva som trigges og ber om bekreftelse
+#   scripts/trigger-deploy-workflows.sh --dry-run  # viser bare hva som ville blitt trigget
+#   scripts/trigger-deploy-workflows.sh --yes      # trigger uten å spørre
 #
 # Krever gh (GitHub CLI) innlogget med tilgang til å kjøre workflows i repoene.
 

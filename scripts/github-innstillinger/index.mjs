@@ -6,8 +6,8 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const BIN_MAPPE = dirname(fileURLToPath(import.meta.url))
-const META_FIL = join(BIN_MAPPE, '..', '.meta.yaml')
-const FORVENTET_FIL = join(BIN_MAPPE, 'github-innstillinger.json')
+const META_FIL = join(BIN_MAPPE, '..', '..', '.meta.yaml')
+const FORVENTET_FIL = join(BIN_MAPPE, 'fasit.json')
 const API = 'https://api.github.com'
 const SAMTIDIGE_REPOER = 6
 
@@ -18,15 +18,15 @@ const REPO_UNNTAK = {
     'navikt/sas-issues': [['repo', 'has_issues'], ['repo', 'has_projects'], ['teams', 'team-sas-alle']],
 }
 
-const bruk = `Sjekker og retter GitHub-innstillingene til repoene i .meta.yaml mot fasiten i .bin/github-innstillinger.json.
+const bruk = `Sjekker og retter GitHub-innstillingene til repoene i .meta.yaml mot fasiten i scripts/github-innstillinger/fasit.json.
 Tokenet hentes med 'gh auth token', så du må være logget inn med 'gh auth login'.
 
 Bruk:
-  node .bin/github-innstillinger.mjs <kommando> [argumenter]
+  node scripts/github-innstillinger/index.mjs <kommando> [argumenter]
 
 Kommandoer:
   vis <repo>                   Skriver innstillingene til <repo> til skjermen.
-  hent <repo>                  Henter innstillingene til <repo> og lagrer dem som fasit i .bin/github-innstillinger.json.
+  hent <repo>                  Henter innstillingene til <repo> og lagrer dem som fasit i scripts/github-innstillinger/fasit.json.
   sjekk [repo ...]             Sammenligner repoene med fasiten og viser avvik per repo og per innstilling.
   patch [repo ...] [--force]   Viser avvikene og hva som vil bli endret, ber om bekreftelse og retter avvikene.
                                Etterpå sjekkes repoene på nytt. Med --force rettes avvikene uten at du blir spurt.
@@ -35,11 +35,11 @@ Uten repo-argumenter gjelder sjekk og patch alle repoene i .meta.yaml.
 <repo> er enten navnet i .meta.yaml (f.eks. spesialist) eller owner/repo (f.eks. navikt/helse-spesialist).
 
 Eksempler:
-  node .bin/github-innstillinger.mjs hent spesialist
-  node .bin/github-innstillinger.mjs sjekk
-  node .bin/github-innstillinger.mjs sjekk spleis speil
-  node .bin/github-innstillinger.mjs patch spleis
-  node .bin/github-innstillinger.mjs patch --force
+  node scripts/github-innstillinger/index.mjs hent spesialist
+  node scripts/github-innstillinger/index.mjs sjekk
+  node scripts/github-innstillinger/index.mjs sjekk spleis speil
+  node scripts/github-innstillinger/index.mjs patch spleis
+  node scripts/github-innstillinger/index.mjs patch --force
 
 Hva som sjekkes:
   repo                        Merge-valg, auto-merge, sletting av branch etter merge, issues, wiki, prosjekter, standardbranch m.m.
@@ -348,7 +348,7 @@ async function iParallell(elementer, antall, fn) {
 
 function lesForventet() {
     if (!existsSync(FORVENTET_FIL)) {
-        throw new Error(`Fant ikke ${FORVENTET_FIL}. Lag den først med: node .bin/github-innstillinger.mjs hent spesialist`)
+        throw new Error(`Fant ikke ${FORVENTET_FIL}. Lag den først med: node scripts/github-innstillinger/index.mjs hent spesialist`)
     }
     const { kilde, ...forventet } = JSON.parse(readFileSync(FORVENTET_FIL, 'utf8'))
     return { kilde, forventet }
@@ -419,7 +419,7 @@ function velgRepoer(repoArgumenter) {
 async function sjekk(repoArgumenter) {
     const { kilde, forventet } = lesForventet()
     const repoer = velgRepoer(repoArgumenter)
-    console.log(`Sjekker ${repoer.length} repoer mot .bin/github-innstillinger.json${kilde ? ` (hentet fra ${kilde})` : ''}\n`)
+    console.log(`Sjekker ${repoer.length} repoer mot scripts/github-innstillinger/fasit.json${kilde ? ` (hentet fra ${kilde})` : ''}\n`)
     return skrivRapport(await hentOgSammenlign(forventet, repoer))
 }
 
@@ -570,7 +570,7 @@ async function bekreft(spørsmål) {
 async function patch(repoArgumenter, force) {
     const { kilde, forventet } = lesForventet()
     const repoer = velgRepoer(repoArgumenter)
-    console.log(`Sammenligner ${repoer.length} repoer med .bin/github-innstillinger.json${kilde ? ` (hentet fra ${kilde})` : ''}\n`)
+    console.log(`Sammenligner ${repoer.length} repoer med scripts/github-innstillinger/fasit.json${kilde ? ` (hentet fra ${kilde})` : ''}\n`)
 
     const resultater = await hentOgSammenlign(forventet, repoer)
     skrivRapport(resultater)

@@ -3,7 +3,7 @@
 # Genererer oversikt over hvilke moduler i metarepoet som bruker hvilke
 # biblioteker fra bibliotekprosjektene våre.
 #
-# Kjør fra hvor som helst:  ./generer-biblioteksbruk.sh
+# Kjør fra hvor som helst:  scripts/generer-biblioteksbruk.sh
 # Resultat: biblioteksbruk-<bibliotekprosjekt>.md i docs-mappa.
 #
 # Kilder som skannes:
@@ -16,7 +16,7 @@
 
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 # katalog|bibliotekprosjekt|maven-group
