@@ -92,11 +92,6 @@ upgrade-kotlin versjon:
 upgrade-java-language-version versjon:
     @JAVA_LANGUAGE_VERSION={{ versjon }} meta --exclude . exec "{{ justfile_directory() }}/.bin/upgrade_java_language_version.sh"
 
-# kopierer .editorconfig fra metarepoet til alle Gradle-prosjektene og committer
-[group('Oppgradering')]
-upgrade-editorconfig:
-    @meta --exclude . exec "{{ justfile_directory() }}/.bin/update_editorconfig.sh"
-
 # henter repoene til team-sas fra GitHub og oppdaterer .meta.yaml, .gitignore og settings.gradle
 [group('Verktøy')]
 oppdater-metaoppsett:

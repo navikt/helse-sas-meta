@@ -125,21 +125,6 @@ kotlin {
 }
 ```
 
-### Oppdatere linting i alle prosjekt
-
-Gjør endringer i .editorconfig på root.
-Kjør kommandoen
-```
-just upgrade-editorconfig
-```
-
-Kommandoen vil gå gjennom alle prosjektene og endre til nyeste versjon, og commite til slutt.
-Se over commitene og push dem repo for repo med:
-
-```
-just prepush-review
-```
-
 ## Henvendelser
 Spørsmål knyttet til koden eller prosjektet kan stilles som issues her på GitHub.
 
