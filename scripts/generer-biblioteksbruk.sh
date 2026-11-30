@@ -3,7 +3,7 @@
 # Genererer oversikt over hvilke moduler i metarepoet som bruker hvilke
 # biblioteker fra bibliotekprosjektene våre.
 #
-# Kjør fra hvor som helst:  scripts/generer-biblioteksbruk.sh
+# Kjør med `just biblioteksbruk`, eller direkte fra hvor som helst: scripts/generer-biblioteksbruk.sh
 # Resultat: biblioteksbruk-<bibliotekprosjekt>.md i docs-mappa.
 #
 # Kilder som skannes:
@@ -25,103 +25,135 @@ PROSJEKTER=(
     "libs|sykepenger-libs|no.nav.sykepenger.libs"
 )
 
-# Gjør en streng om til et regex som matcher den bokstavelig.
-escape_regex() {
-    printf '%s' "$1" | sed -e 's/[.[\*^$()+?{}|]/\\&/g'
-}
-
-# Alle build-filer i metarepoet, uten byggekataloger og uten et gitt prosjekt.
-build_filer() {
-    local utelat="${1:-}"
-    find . -type d \( -name build -o -name .git -o -name node_modules \) -prune -o \
-        -type f \( -name 'build.gradle.kts' -o -name 'build.gradle' \) -print |
-        if [ -n "$utelat" ]; then grep -v "^\./$utelat/"; else cat; fi
-}
-
-# Modulnavn ut fra stien til en build-fil: ./spenn/spenn-mq/build.gradle.kts -> spenn:spenn-mq
-modulnavn() {
-    dirname "${1#./}" | tr '/' ':'
-}
-
-# Konfigurasjonen (api, implementation, testImplementation ...) en linje bruker.
-konfigurasjon() {
-    printf '%s' "$1" | sed -nE 's/^[[:space:]]*([A-Za-z]+)[[:space:]]*\(.*/\1/p'
-}
+# Søker gjennom treet bare én gang. Hvert søk tar omtrent et sekund.
+GRADLE_FILER="$(find . -type d \( -name build -o -name .git -o -name node_modules \) -prune -o \
+    -type f \( -name 'build.gradle.kts' -o -name 'build.gradle' \
+    -o -name 'settings.gradle.kts' -o -name 'settings.gradle' -o -name 'libs.versions.toml' \) -print 2>/dev/null || true)"
 
 # Skriver linjer på formen: type<TAB>modul<TAB>artefakt<TAB>konfigurasjon
+#
+# Alt gjøres i ett awk-kall. Aliasdeklarasjonene i versjonskataloger og settings-filer må leses før
+# build-filene, så de sendes inn først.
 samle_bruk() {
     local prosjekt="$1" group="$2"
-    local group_re
-    group_re="$(escape_regex "$group")"
+    local deklarasjonsfiler=() buildfiler=() fil
 
-    # 1. Direkte koordinater utenfor bibliotekprosjektet
     while IFS= read -r fil; do
-        local modul
-        modul="$(modulnavn "$fil")"
-        while IFS= read -r linje; do
-            local artefakt konf
-            artefakt="$(printf '%s' "$linje" | { grep -Eo "${group_re}[\":, ]+[a-z0-9-]+" || true; } | sed -E "s/.*[\":, ]//")"
-            [ -n "$artefakt" ] || continue
-            konf="$(konfigurasjon "$linje")"
-            printf 'ekstern\t%s\t%s\t%s\n' "$modul" "$artefakt" "${konf:--}"
-        done < <(grep -E "${group_re}[\":, ]+[a-z0-9-]+" "$fil" || true)
-    done < <(build_filer "$prosjekt")
+        case "$fil" in
+            */libs.versions.toml | */settings.gradle.kts | */settings.gradle) deklarasjonsfiler+=("$fil") ;;
+            *) buildfiler+=("$fil") ;;
+        esac
+    done <<< "$GRADLE_FILER"
 
-    # 2. og 3. Aliaser i versjonskatalog eller settings.gradle.kts
-    while IFS= read -r deklarasjon; do
-        local repo alias artefakt accessor accessor_re
-        repo="${deklarasjon%%|*}"
-        alias="$(printf '%s' "$deklarasjon" | cut -d'|' -f2)"
-        artefakt="${deklarasjon##*|}"
-        accessor="libs.$(printf '%s' "$alias" | tr '_-' '..')"
-        accessor_re="$(escape_regex "$accessor")"
+    awk -v prosjekt="$prosjekt" -v group="$group" '
+        function escape_regex(s,    ut, i, c) {
+            ut = ""
+            for (i = 1; i <= length(s); i++) {
+                c = substr(s, i, 1)
+                if (index(".[]*^$()+?{}|\\", c)) ut = ut "\\"
+                ut = ut c
+            }
+            return ut
+        }
+        # ./spenn/spenn-mq/build.gradle.kts -> spenn:spenn-mq
+        function modulnavn(sti) {
+            sub(/^\.\//, "", sti)
+            if (sti !~ /\//) return "."
+            sub(/\/[^\/]*$/, "", sti)
+            gsub(/\//, ":", sti)
+            return sti
+        }
+        function repo_for(sti) {
+            sub(/^\.\//, "", sti)
+            sub(/\/.*/, "", sti)
+            return sti
+        }
+        # Konfigurasjonen (api, implementation, testImplementation ...) linja bruker.
+        function konfigurasjon(linje,    k) {
+            if (!match(linje, /^[[:space:]]*[A-Za-z]+[[:space:]]*\(/)) return "-"
+            k = substr(linje, 1, RLENGTH - 1)
+            gsub(/[^A-Za-z]/, "", k)
+            return k
+        }
+        function ut(type, modul, artefakt, konf) {
+            printf "%s\t%s\t%s\t%s\n", type, modul, artefakt, konf
+        }
+        BEGIN {
+            g = escape_regex(group)
+            direkte_re = g "[\":, ]+[a-z0-9-]+"
+            katalog_re = "^[A-Za-z0-9_.-]+[[:space:]]*=.*" g "[\":][a-z0-9-]+"
+            settings_re = "library\\(\"[A-Za-z0-9_.-]+\",[[:space:]]*\"" g "\",[[:space:]]*\"[a-z0-9-]+\""
+            antall = 0
+        }
+        FNR == 1 {
+            repo = repo_for(FILENAME)
+            modul = modulnavn(FILENAME)
+            er_deklarasjon = FILENAME ~ /(libs\.versions\.toml|settings\.gradle(\.kts)?)$/
+            i_prosjektet = index(FILENAME, "./" prosjekt "/") == 1
+        }
 
-        while IFS= read -r fil; do
-            local modul
-            modul="$(modulnavn "$fil")"
-            while IFS= read -r linje; do
-                local konf
-                konf="$(konfigurasjon "$linje")"
-                printf 'ekstern\t%s\t%s\t%s\n' "$modul" "$artefakt" "${konf:--}"
-            done < <(grep -E "${accessor_re}([^A-Za-z0-9_.]|$)" "$fil" || true)
-        done < <(build_filer "$prosjekt" | grep "^\./$repo/" || true)
-    done < <(alias_deklarasjoner "$prosjekt" "$group_re")
+        # 2. og 3. Aliaser i versjonskatalog eller settings.gradle.kts, deklarert utenfor bibliotekprosjektet
+        er_deklarasjon {
+            if (i_prosjektet) next
+            alias = ""
+            if (FILENAME ~ /libs\.versions\.toml$/ && match($0, katalog_re)) {
+                alias = $0; sub(/[[:space:]]*=.*/, "", alias)
+                # Siste forekomst av group, som det grådige .* i den gamle sed-varianten
+                rest = $0
+                while (match(rest, g "[\":]+[a-z0-9-]+")) { treff = substr(rest, RSTART, RLENGTH); rest = substr(rest, RSTART + 1) }
+                artefakt = treff; sub(/.*[\":]/, "", artefakt)
+            } else if (FILENAME !~ /libs\.versions\.toml$/ && match($0, settings_re)) {
+                treff = substr($0, RSTART, RLENGTH)
+                split(treff, deler, "\"")
+                alias = deler[2]; artefakt = deler[6]
+            }
+            if (alias != "") {
+                accessor = "libs." alias
+                gsub(/[_-]/, ".", accessor)
+                antall++
+                dekl_repo[antall] = repo; dekl_accessor[antall] = accessor; dekl_artefakt[antall] = artefakt
+            }
+            next
+        }
 
-    # 4. Interne avhengigheter i bibliotekprosjektet
-    while IFS= read -r fil; do
-        local modul
-        modul="$(modulnavn "$fil")"
-        while IFS= read -r linje; do
-            local artefakt konf
-            artefakt="$(printf '%s' "$linje" | sed -nE 's/.*project\("[:]?([A-Za-z0-9:_-]+)"\).*/\1/p' | tr ':' '\n' | tail -1)"
-            [ -n "$artefakt" ] || continue
-            konf="$(konfigurasjon "$linje")"
-            printf 'intern\t%s\t%s\t%s\n' "$modul" "$artefakt" "${konf:--}"
-        done < <(grep -E 'project\(":' "$fil" || true)
-    done < <(find "./$prosjekt" -type d -name build -prune -o -type f \( -name 'build.gradle.kts' -o -name 'build.gradle' \) -print)
-}
+        # 4. Interne avhengigheter i bibliotekprosjektet
+        i_prosjektet {
+            if (!index($0, "project(\":")) next
+            rest = $0; artefakt = ""
+            while (match(rest, /project\(":?[A-Za-z0-9:_-]+"\)/)) {
+                artefakt = substr(rest, RSTART, RLENGTH); rest = substr(rest, RSTART + RLENGTH)
+            }
+            if (artefakt != "") {
+                sub(/^project\("/, "", artefakt); sub(/"\)$/, "", artefakt)
+                n = split(artefakt, deler, ":")
+                if (deler[n] != "") ut("intern", modul, deler[n], konfigurasjon($0))
+            }
+            next
+        }
 
-# Skriver linjer på formen: repo|alias|artefakt
-alias_deklarasjoner() {
-    local prosjekt="$1" group_re="$2"
+        # 1. Direkte koordinater utenfor bibliotekprosjektet
+        {
+            rest = $0
+            while (match(rest, direkte_re)) {
+                artefakt = substr(rest, RSTART, RLENGTH); rest = substr(rest, RSTART + RLENGTH)
+                sub(/.*[\":, ]/, "", artefakt)
+                ut("ekstern", modul, artefakt, konfigurasjon($0))
+            }
+        }
 
-    # Versjonskataloger: alias = { module = "group:artefakt" ... }  eller  alias = "group:artefakt:versjon"
-    while IFS= read -r fil; do
-        local repo
-        repo="$(printf '%s' "${fil#./}" | cut -d/ -f1)"
-        [ "$repo" != "$prosjekt" ] || continue
-        { grep -E "^[A-Za-z0-9_.-]+[[:space:]]*=.*${group_re}[\":][a-z0-9-]+" "$fil" || true; } |
-            sed -E "s/^([A-Za-z0-9_.-]+)[[:space:]]*=.*${group_re}[\":]+([a-z0-9-]+).*/${repo}|\1|\2/"
-    done < <(find . -type d \( -name build -o -name .git \) -prune -o -type f -name 'libs.versions.toml' -print)
-
-    # settings.gradle.kts: library("alias", "group", "artefakt")
-    while IFS= read -r fil; do
-        local repo
-        repo="$(printf '%s' "${fil#./}" | cut -d/ -f1)"
-        [ "$repo" != "$prosjekt" ] || continue
-        { grep -E "library\(\"[A-Za-z0-9_.-]+\",[[:space:]]*\"${group_re}\"" "$fil" || true; } |
-            sed -E "s/.*library\(\"([A-Za-z0-9_.-]+)\",[[:space:]]*\"${group_re}\",[[:space:]]*\"([a-z0-9-]+)\".*/${repo}|\1|\2/"
-    done < <(find . -type d \( -name build -o -name .git \) -prune -o -type f \( -name 'settings.gradle.kts' -o -name 'settings.gradle' \) -print)
+        # 2. og 3. Bruk av aliasene gjennom libs-accessoren, i samme repo som deklarasjonen
+        {
+            for (i = 1; i <= antall; i++) {
+                if (dekl_repo[i] != repo) continue
+                rest = $0
+                while ((p = index(rest, dekl_accessor[i])) > 0) {
+                    neste = substr(rest, p + length(dekl_accessor[i]), 1)
+                    if (neste == "" || neste !~ /[A-Za-z0-9_.]/) { ut("ekstern", modul, dekl_artefakt[i], konfigurasjon($0)); break }
+                    rest = substr(rest, p + 1)
+                }
+            }
+        }
+    ' "${deklarasjonsfiler[@]}" "${buildfiler[@]}"
 }
 
 # Modulene bibliotekprosjektet publiserer, hentet fra include(...) i settings.gradle.kts
@@ -136,7 +168,7 @@ skriv_rapport() {
 
     {
         printf '# Bruk av bibliotekene i %s\n\n' "$navn"
-        printf 'Generert av `generer-biblioteksbruk.sh` %s. Ikke rediger for hånd.\n\n' "$(date '+%d.%m.%Y')"
+        printf 'Generert av `just biblioteksbruk` %s. Ikke rediger for hånd.\n\n' "$(date '+%d.%m.%Y')"
         printf 'Maven-group: `%s`. Modulnavn er stien i metarepoet, med `:` som skilletegn.\n' "$group"
         printf 'Interne avhengigheter mellom modulene i %s er tatt med i egen tabell.\n\n' "$navn"
 

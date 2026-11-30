@@ -92,6 +92,11 @@ describe:
 build:
     @meta --exclude . exec -- sh -c 'if test -f ./gradlew; then ./gradlew -q build; fi'
 
+# lager oversikten over hvem som bruker hvilke biblioteker fra libs og tbd-libs på nytt, i docs/biblioteksbruk-*.md
+[group('Verktøy')]
+biblioteksbruk:
+    @{{ justfile_directory() }}/scripts/generer-biblioteksbruk.sh
+
 # finner linjer i git-historikken som ligner fødselsnumre (11 sifre), også i metarepoet
 [group('Verktøy')]
 finnfnr:
