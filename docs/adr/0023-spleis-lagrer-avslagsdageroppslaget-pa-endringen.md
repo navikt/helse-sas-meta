@@ -22,7 +22,7 @@ Løsningen gir ID-en til grunnlaget, `grunnlagForLøpendeVilkårId`, avslagsdage
 
 Når en dag har en gjeldende vurdering, blir den ikke dag til vurdering igjen fordi en ny søknad oppgir opphold samme dag. Sene og korrigerte søknader trenger ingen egen melding fra sp-avslagsdager. Spleis beregner på nytt og sender et nytt behov. `avslagsdager_endret` brukes bare når saksbehandler vurderer dager.
 
-Spleis sender `grunnlagForLøpendeVilkårId` i `godkjenningsbehov`. Spesialist slår opp grunnlaget i sp-avslagsdager selv og stoler ikke på det Speil sender. Spesialist sperrer godkjenning så lenge grunnlaget har dager til vurdering for personen. Spleis deaktiverer ikke varselet. Saksbehandler markerer det som vurdert i Spesialist, og Spesialist sperrer også avkryssingen etter samme regel. Speil viser bare dagene i grunnlaget som ligger i vedtaksperioden. Spleis godkjenner perioder i rekkefølge, så den tidligste perioden med dager til vurdering sperres først.
+Spleis sender `grunnlagForLøpendeVilkårId` i `godkjenningsbehov`. Spesialist slår opp grunnlaget i sp-avslagsdager selv og stoler ikke på det Speil sender. Spesialist sperrer godkjenning og sending til beslutter så lenge grunnlaget har dager til vurdering for personen. Spleis deaktiverer ikke varselet. Saksbehandler markerer det som vurdert i Spesialist, og Speil hindrer avkryssing så lenge det er dager til vurdering. Spesialist sperrer ikke avkryssingen, fordi sperren på godkjenning hindrer at vedtaket fattes, og sperren på sending til beslutter hindrer at beslutter får en sak som ikke er ferdig vurdert. Speil viser bare dagene i grunnlaget som ligger i vedtaksperioden. Spleis godkjenner perioder i rekkefølge, så den tidligste perioden med dager til vurdering sperres først.
 
 Spleis får ikke dagtypen «Syk utenfor EØS» (ADR 0016). Den finnes bare hos yrkesaktiviteten som oppga oppholdet, og ferie vinner over den. Dermed forsvinner oppholdet hos a1, og a2 og a3 får det aldri. Dagtypen migreres bort fra sykdomstidslinjene.
 
@@ -30,11 +30,11 @@ Spleis får ikke dagtypen «Syk utenfor EØS» (ADR 0016). Den finnes bare hos y
 
 Et ugyldig opphold utenfor EØS i mer enn 14 dager gjør at arbeidsforholdet anses som midlertidig avbrutt etter § 8-15. sp-avslagsdager teller sammenhengende avslagsdager etter § 8-9 fra skjæringstidspunktet til slutten av beregningsperioden. Helgedager teller. Et hull, for eksempel ferie, bryter rekken. For en arbeidstaker gjelder avbruddet fra den 15. dagen i rekken. For en selvstendig næringsdrivende gjelder det fra den første avslagsdagen. Den regelen står i rundskrivet, ikke i loven, og koden viser til rundskrivet.
 
-Grunnlaget har avbruddene per yrkesaktivitet, og løsningen gir varselet RV_SØ_57 for yrkesaktiviteten. Etter avbruddet skal det vurderes om personen har rett til sykepenger som inaktiv (§ 8-47). Det støtter vi ikke ennå, så saken må kastes ut. Spesialist sperrer godkjenning og avkryssing av varselet, og Speil sier at saken må kastes ut. Avbruddet endrer ikke beregningen i Spleis.
+Grunnlaget har avbruddene per yrkesaktivitet, og løsningen gir varselet RV_SØ_57 for yrkesaktiviteten. Etter avbruddet skal det vurderes om personen har rett til sykepenger som inaktiv (§ 8-47). Det støtter vi ikke ennå, så saken må kastes ut. Spesialist sperrer godkjenning, og Speil sier at saken må kastes ut. Avbruddet endrer ikke beregningen i Spleis.
 
 Det er ikke avklart om andre grunner til midlertidig avbrudd, for eksempel permisjon, skal telles sammen med avslagsdagene. Øystein Espedal og Jørgen Engesvold avklarer det. Hvilken regel som gjelder for en kombinert arbeidstaker og selvstendig næringsdrivende, og om avbruddet gir nytt skjæringstidspunkt, tar vi når vi støtter kombinerte og inaktive.
 
-Presiseringene om grunnlaget, korrigerte søknader og § 8-15 ble gjort 24. november 2026.
+Presiseringene om grunnlaget, korrigerte søknader og § 8-15 ble gjort 24. november 2026. Endringen om at Spesialist sperrer sending til beslutter, men ikke avkryssingen av varselet, ble gjort 30. november 2026.
 
 ## Vurderte alternativer
 
@@ -45,7 +45,7 @@ Presiseringene om grunnlaget, korrigerte søknader og § 8-15 ble gjort 24. nove
 - **Spleis sender sykdomstidslinja når den endres.** Da får Spleis en ny utgående kontrakt, og sp-avslagsdager må holde en kopi av tidslinjene i takt med Spleis.
 - **Bare dagtypene fra søknaden avgjør om dagen må vurderes.** Sykdomstidslinja i Spleis har allerede ferie og andre dagtyper per yrkesaktivitet, også etter overstyringer.
 - **Løsningen gir datoene for dagene til vurdering.** Da må Spleis bruke regelen eller datoene til noe den ikke eier. Et varsel per yrkesaktivitet er nok.
-- **Varselet kan krysses av som andre varsler.** Da kan vedtaket fattes uten at oppholdskravet er vurdert.
+- **Spesialist sperrer også avkryssingen av varselet.** Varselet ligger på vedtaksperioden, mens grunnlaget kommer med godkjenningsbehovet. For medbehandlinger og nye behandlinger uten behov må Spesialist da finne det gjeldende grunnlaget for hele behandlingspakken. Sperren får likevel et hull når vedtaksperioden ennå ikke har fått noe behov. Sperren på godkjenning hindrer uansett at vedtaket fattes.
 - **En hendelseslogg per person, som i sp-andre-ytelser (ADR 0007).** Der er hendelsene saksbehandlers egne registreringer. Her er behovet et spørsmål fra Spleis, ikke en endring. For å få hendelser måtte sp-avslagsdager sammenligne hvert behov med forrige tilstand og holde en kopi av tidslinjene. Behovene for flere beregninger kommer i vilkårlig rekkefølge, så en versjon kunne blandet tidslinjer fra to beregninger. Svaret måtte også lagres for at en regelendring ikke skal endre gamle versjoner. Vurderingene og kildene får uansett bare nye rader.
 - **Et nytt grunnlag for hvert behov.** Da får hver beregning en ny ID selv om ingenting er endret, og det ser ut som behandlingene bygger på forskjellige grunnlag.
 - **Ingen ID når beregningsperioden ikke har noe å vurdere.** Spesialist slipper da å kalle sp-avslagsdager, men vi får to kodestier og mister sporet av at det ikke var noe å vurdere.
