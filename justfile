@@ -92,11 +92,6 @@ describe:
 build:
     @meta --exclude . exec -- sh -c 'if test -f ./gradlew; then ./gradlew -q build; fi'
 
-# sletter GitHub-secreten NAIS_DEPLOY_APIKEY i alle repoene
-[group('Verktøy')]
-remove-deploy-key:
-    @meta --parallel --exclude . exec gh secret delete NAIS_DEPLOY_APIKEY
-
 # finner linjer i git-historikken som ligner fødselsnumre (11 sifre), også i metarepoet
 [group('Verktøy')]
 finnfnr:
