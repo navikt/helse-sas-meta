@@ -2,6 +2,10 @@
 
 Alle repoer som nevnes i specer, tickets og ADR-er, er sjekket ut i `./<repo>` under sas-meta. Les dem der.
 
+## Folketrygdloven kapittel 8
+
+Lovteksten og rundskrivet til kapittel 8 ligger i `docs/`. Når noen viser til en paragraf som § 8-2 eller 8-2, eller spør hva sykepengereglene sier, skal du slå opp i kildene etter [skillen for folketrygdloven](.github/skills/folketrygdloven/SKILL.md) før du svarer.
+
 ## Logging
 
 Når du skriver, endrer eller gjennomgår kode som bruker `sykepenger-libs/logging`, les og følg [skillen for sykepenger-logging](.github/skills/sykepenger-logging/SKILL.md).
