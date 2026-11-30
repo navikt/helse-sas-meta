@@ -77,21 +77,6 @@ list-prs-opprettet-i-dag:
         --json number,title \
         --jq '.[] | "#\(.number) \(.title)"'
 
-# oppgraderer Gradle wrapper til siste versjon, sjekker bygget med --dry-run og committer i alle repoene
-[group('Oppgradering')]
-upgrade-gradle:
-    @meta --exclude . exec "{{ justfile_directory() }}/.bin/upgrade_gradle.sh"
-
-# oppgraderer Kotlin JVM til <versjon>, bygger og committer i alle repoene
-[group('Oppgradering')]
-upgrade-kotlin versjon:
-    @KOTLIN_VERSION={{ versjon }} meta --exclude . exec "{{ justfile_directory() }}/.bin/upgrade_kotlin_jvm.sh"
-
-# oppgraderer Java language version til <versjon>, bygger og committer i alle repoene
-[group('Oppgradering')]
-upgrade-java-language-version versjon:
-    @JAVA_LANGUAGE_VERSION={{ versjon }} meta --exclude . exec "{{ justfile_directory() }}/.bin/upgrade_java_language_version.sh"
-
 # henter repoene til team-sas fra GitHub og oppdaterer .meta.yaml, .gitignore og settings.gradle
 [group('Verktøy')]
 oppdater-metaoppsett:

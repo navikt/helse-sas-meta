@@ -74,56 +74,9 @@ Så kjører du `meta git update` for å clone nye repositories. Om det er et gra
 
 og så besøke https://just.systems/man/en/ om du har lyst til å skjønne `just`
 
-### Oppgradere Gradle wrapper
+### Oppgradere Gradle, Kotlin og Java
 
-```
-just upgrade-gradle
-```
-Kommandoen vil gå gjennom alle prosjektene og bumpe gradle til siste versjon, bygge/teste koden, og commite til slutt.
-Se over commitene og push dem repo for repo med:
-```
-just prepush-review
-```
-
-### Oppgradere Kotlin JVM
-
-```
-just upgrade-kotlin <kotlin_versjon>
-```
-Kommandoen vil gå gjennom alle prosjektene og bumpe kotlin jvm til angitt versjon, bygge/teste koden, og commite til slutt.
-Se over commitene og push dem repo for repo med:
-```
-just prepush-review
-```
-
-_Forutsetninger_: koden forutsetter at det finnes en `build.gradle.kts`-fil med en slik linje:
-```kotlin
-kotlin("jvm") version "<kotlin_versjon>"
-```
-
-### Oppgradere Java Language Version
-
-```
-just upgrade-java-language-version <java_versjon>
-```
-Kommandoen vil gå gjennom alle prosjektene og bumpe Java Language Version til siste versjon, bygge/teste koden, og commite til slutt.
-Se over commitene og push dem repo for repo med:
-```
-just prepush-review
-```
-
-_Forutsetning_: koden forutsetter at det finnes en `build.gradle.kts`-fil med en slik linje:
-```kotlin
-languageVersion.set(JavaLanguageVersion.of("java_versjon"))
-```
-for eksempel noe sånn:
-```kotlin
-kotlin {
-    jvmToolchain {
-        languageVersion.set(JavaLanguageVersion.of("21"))
-    }
-}
-```
+Dette gjøres ikke herfra. Dependabot oppdaterer Gradle-wrapperen i hvert repo. Kotlin- og JVM-versjonen settes i [sykepenger-gradle-plugins](gradle-plugins), som alle Gradle-repoene bruker. Der holder Dependabot Kotlin oppdatert, og en ny JVM-versjon endres ett sted i pluginene.
 
 ## Henvendelser
 Spørsmål knyttet til koden eller prosjektet kan stilles som issues her på GitHub.
