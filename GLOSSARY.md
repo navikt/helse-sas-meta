@@ -212,6 +212,20 @@ _Unngå_: Svarmelding, melding fra behandler
 Helsepersonellet som Nav sender dialogmeldinger til og mottar dialogmeldinger fra.
 _Unngå_: Lege, fastlege
 
+### Arbeidsgiverperiode og ventetid
+
+**Arbeidsgiverperiode**:
+De første 16 dagene av sykefraværet til en arbeidstaker, der arbeidsgiveren betaler og ikke Nav. Den kan ligge i en tidligere periode med et annet skjæringstidspunkt, fordi det må gå minst 16 dager uten sykefravær før en ny arbeidsgiverperiode starter.
+_Unngå_: Dager uten Nav-ansvar
+
+**Ventetid**:
+De første 16 dagene av sykefraværet til en selvstendig næringsdrivende, der det ikke gis sykepenger. En yrkesaktivitet har enten arbeidsgiverperiode eller ventetid, aldri begge.
+_Unngå_: Dager uten Nav-ansvar, karensdager
+
+**Syk (Nav)**:
+En dag i arbeidsgiverperioden der Nav betaler i stedet for arbeidsgiveren. Dagen er fortsatt en del av arbeidsgiverperioden.
+_Unngå_: Nav overtar ansvar
+
 ### Sykepengedager
 
 **Gjenstående sykedager**:
