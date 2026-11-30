@@ -78,6 +78,54 @@ og så besøke https://just.systems/man/en/ om du har lyst til å skjønne `just
 
 Dette gjøres ikke herfra. Dependabot oppdaterer Gradle-wrapperen i hvert repo. Kotlin- og JVM-versjonen settes i [sykepenger-gradle-plugins](gradle-plugins), som alle Gradle-repoene bruker. Der holder Dependabot Kotlin oppdatert, og en ny JVM-versjon endres ett sted i pluginene.
 
+### Sette opp IntelliJ i alle repoene
+
+> **Eksperimentelt.** IntelliJ-kommandoene under, også `just db`, er nye og ikke prøvd av hele teamet. De ligger i gruppa `beta: Eirik eksperimenterer` i `just --list`. Gi beskjed til Eirik hvis noe ikke virker.
+
+```
+just idea
+```
+Kommandoen kjører `idea-sql`, `idea-navnekonvensjoner` og `idea-ordbok`, som er beskrevet under. Lukk prosjektene i IntelliJ før du kjører den, og åpne dem igjen etterpå. Kjør den på nytt når det har kommet nye migreringer eller nye apper med database.
+
+### Få kodehjelp for SQL og koble til databasene i IntelliJ
+
+```
+just idea-sql
+```
+Kommandoen setter opp to ting i hvert repo:
+
+- **Kodehjelp fra Flyway-migreringene.** For hver `db/migration` og `db/migrations` under `src/main/resources` lages en DDL-datakilde. Da kjenner IntelliJ tabellene og kolonnene, både i `.sql`-filer og i SQL i Kotlin-kode, uten at du trenger en databasekobling. Migreringene listes opp fil for fil i Flyway-rekkefølge, siden IntelliJ ellers ville lest `V10__` før `V2__`. Kjør derfor kommandoen på nytt når det har kommet nye migreringer.
+- **Datakilder mot databasene i dev og prod.** Appene finnes fra `sqlInstances` i `.nais`-manifestene. Hver app får en fast port i [scripts/idea-oppsett/databaser.json](scripts/idea-oppsett/databaser.json), med samme nummer i begge miljøene, for eksempel 54017 i dev og 55017 i prod for `spenn`. Datakildene bruker Nav-e-posten din som brukernavn, hentet fra `git config user.email` eller `NAV_EPOST`. Dev er grønn. Prod er rød og skrivebeskyttet. Skrivebeskyttelsen kan slås av under **Properties → Options → Read-only** og settes på igjen neste gang du kjører kommandoen.
+
+Start proxyen før du kobler til:
+```
+just db spenn          # dev er standard
+just db spenn prod --reason 'Undersøker feil i avstemming'
+```
+Kommandoen kjører `nais cloudsql proxy` med riktig app, miljø, team og port. Andre flagg sendes videre til `nais`. I dev brukes begrunnelsen «Kobler til databasen i dev fra IntelliJ» hvis du ikke gir en selv. I prod gir du begrunnelsen selv med `--reason`.
+
+Oppsettet skrives til `.idea` i hvert repo. Annet oppsett i de samme filene blir stående. Commit `scripts/idea-oppsett/databaser.json` når nye apper har fått port, slik at alle i teamet har de samme portene. Hvis en app blir koblet til feil Flyway-mappe, retter du `ddl` i registeret for hånd. Last inn prosjektet på nytt i IntelliJ etterpå.
+
+### Tillate æøå i navn i IntelliJ
+
+```
+just idea-navnekonvensjoner
+```
+Kommandoen setter regexene for navnekonvensjonene i Kotlin slik at de godtar norske bokstaver, for eksempel `\p{Lu}[\p{L}\d]*` for klassenavn. Den slår også av inspeksjonen `NonAsciiCharacters`. Regexene skrives til `.idea/inspectionProfiles/Project_Default.xml` i hvert Gradle-repo, og andre innstillinger i profilen blir stående.
+
+Lukk prosjektet i IntelliJ før du kjører kommandoen. Ellers kan IntelliJ skrive tilbake den gamle profilen.
+
+### Norsk stavekontroll i IntelliJ
+
+```
+just idea-ordbok
+```
+IntelliJ kjenner bare engelsk og markerer norske ord som skrivefeil, for eksempel «Typo: In word 'Lagret'». Kommandoen laster ned den norske ordboka (bokmål) fra [LibreOffice](https://github.com/LibreOffice/dictionaries/tree/master/no) til `~/.cache/helse-sas-meta/ordbok` og legger den til under **Settings → Editor → Natural Languages → Spelling** i hvert repo. Ord fra domenet som ikke står i ordboka, legger du til med **Save to dictionary** (⌥⏎).
+
+Innstillingen ligger i `.idea/workspace.xml`, som IntelliJ skriver over når prosjektet lukkes. Lukk derfor prosjektet før du kjører kommandoen.
+
+Alle kommandoene kan begrenses til enkelte repoer, for eksempel `just idea-sql spenn spleis`. Se `node scripts/idea-oppsett/index.mjs --help`. Testene kjøres med `node --test scripts/idea-oppsett/index.test.mjs`.
+
 ## Henvendelser
 Spørsmål knyttet til koden eller prosjektet kan stilles som issues her på GitHub.
 

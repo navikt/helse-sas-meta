@@ -1,0 +1,479 @@
+{
+  "dataprodukt-forstegangsbehandling": {
+    "repo": "dataprodukter",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "forstegangsbehandling",
+      "prod-gcp": "forstegangsbehandling"
+    },
+    "ddl": "forstegangsbehandling",
+    "porter": {
+      "dev-gcp": 54001,
+      "prod-gcp": 55001
+    }
+  },
+  "helse-spleis": {
+    "repo": "spleis",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spleis",
+      "prod-gcp": "spleis"
+    },
+    "ddl": "sykepenger-mediators",
+    "porter": {
+      "dev-gcp": 54024,
+      "prod-gcp": 55024
+    }
+  },
+  "sp-andre-ytelser": {
+    "repo": "sp-andre-ytelser",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "sp-andre-ytelser",
+      "prod-gcp": "sp-andre-ytelser"
+    },
+    "ddl": "migreringer",
+    "porter": {
+      "dev-gcp": 54002,
+      "prod-gcp": 55002
+    }
+  },
+  "sp-avslagsdager": {
+    "repo": "sp-avslagsdager",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "sp-avslagsdager",
+      "prod-gcp": "sp-avslagsdager"
+    },
+    "ddl": "migreringer",
+    "porter": {
+      "dev-gcp": 54003,
+      "prod-gcp": 55003
+    }
+  },
+  "sp-forsikring": {
+    "repo": "sp-forsikring",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "sp-forsikring",
+      "prod-gcp": "sp-forsikring"
+    },
+    "ddl": "migreringer",
+    "porter": {
+      "dev-gcp": 54004,
+      "prod-gcp": 55004
+    }
+  },
+  "sp-medlemskap": {
+    "repo": "sp-medlemskap",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "sp-medlemskap",
+      "prod-gcp": "sp-medlemskap"
+    },
+    "ddl": "migreringer",
+    "porter": {
+      "dev-gcp": 54005,
+      "prod-gcp": 55005
+    }
+  },
+  "sp-rettighetskategori": {
+    "repo": "sp-rettighetskategori",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "sp-rettighetskategori",
+      "prod-gcp": "sp-rettighetskategori"
+    },
+    "ddl": "migreringer",
+    "porter": {
+      "dev-gcp": 54006,
+      "prod-gcp": 55006
+    }
+  },
+  "sp-sykepengegrunnlag": {
+    "repo": "sp-sykepengegrunnlag",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "sp-sykepengegrunnlag",
+      "prod-gcp": "sp-sykepengegrunnlag"
+    },
+    "ddl": "migreringer",
+    "porter": {
+      "dev-gcp": 54007,
+      "prod-gcp": 55007
+    }
+  },
+  "sp-vilkarsproving": {
+    "repo": "sp-vilkarsproving",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "sp-vilkarsproving",
+      "prod-gcp": "sp-vilkarsproving"
+    },
+    "ddl": "migreringer",
+    "porter": {
+      "dev-gcp": 54008,
+      "prod-gcp": 55008
+    }
+  },
+  "spaghet": {
+    "repo": "spaghet",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spaghet",
+      "prod-gcp": "spaghet"
+    },
+    "ddl": "spaghet",
+    "porter": {
+      "dev-gcp": 54009,
+      "prod-gcp": 55009
+    }
+  },
+  "spammer": {
+    "repo": "spammer",
+    "team": "tbd",
+    "databaser": {
+      "prod-gcp": "spammer"
+    },
+    "ddl": "spammer",
+    "porter": {
+      "prod-gcp": 55010
+    }
+  },
+  "spare": {
+    "repo": "spare",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spare",
+      "prod-gcp": "spare"
+    },
+    "ddl": "spare",
+    "porter": {
+      "dev-gcp": 54011,
+      "prod-gcp": 55011
+    }
+  },
+  "sparkiv-subsumsjon": {
+    "repo": "sparkiv-subsumsjon",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "sparkiv-subsumsjon",
+      "prod-gcp": "sparkiv-subsumsjon"
+    },
+    "ddl": "sparkiv-subsumsjon",
+    "porter": {
+      "dev-gcp": 54012,
+      "prod-gcp": 55012
+    }
+  },
+  "spedisjon": {
+    "repo": "spedisjon",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spedisjon",
+      "prod-gcp": "spedisjon"
+    },
+    "ddl": "spedisjon-selve",
+    "porter": {
+      "dev-gcp": 54014,
+      "prod-gcp": 55014
+    }
+  },
+  "spedisjon-async": {
+    "repo": "spedisjon",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spedisjon-async",
+      "prod-gcp": "spedisjon-async"
+    },
+    "ddl": "spedisjon-async",
+    "porter": {
+      "dev-gcp": 54013,
+      "prod-gcp": 55013
+    }
+  },
+  "spekemat": {
+    "repo": "spekemat",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spekemat",
+      "prod-gcp": "spekemat"
+    },
+    "ddl": "foredler",
+    "porter": {
+      "dev-gcp": 54015,
+      "prod-gcp": 55015
+    }
+  },
+  "spenn": {
+    "repo": "spenn",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spenn",
+      "prod-gcp": "spenn"
+    },
+    "ddl": "spenn-selve",
+    "porter": {
+      "dev-gcp": 54017,
+      "prod-gcp": 55017
+    }
+  },
+  "spenn-avstemming": {
+    "repo": "spenn",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spenn-avstemming",
+      "prod-gcp": "spenn-avstemming"
+    },
+    "ddl": "spenn-avstemming",
+    "porter": {
+      "dev-gcp": 54016,
+      "prod-gcp": 55016
+    }
+  },
+  "spennende": {
+    "repo": "spennende",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spennende",
+      "prod-gcp": "spennende"
+    },
+    "ddl": "spennende",
+    "porter": {
+      "dev-gcp": 54018,
+      "prod-gcp": 55018
+    }
+  },
+  "spesialist": {
+    "repo": "spesialist",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spesialist",
+      "prod-gcp": "spesialist"
+    },
+    "ddl": "spesialist-db-migrations",
+    "porter": {
+      "dev-gcp": 54019,
+      "prod-gcp": 55019
+    }
+  },
+  "spesidaler-api": {
+    "repo": "spesidaler",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spesidaler",
+      "prod-gcp": "spesidaler"
+    },
+    "ddl": "api",
+    "porter": {
+      "dev-gcp": 54020,
+      "prod-gcp": 55020
+    }
+  },
+  "spetakkel": {
+    "repo": "spetakkel",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spetakkel",
+      "prod-gcp": "spetakkel"
+    },
+    "ddl": "spetakkel",
+    "porter": {
+      "dev-gcp": 54021,
+      "prod-gcp": 55021
+    }
+  },
+  "spill-av-im": {
+    "repo": "spill-av-im",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spillavim",
+      "prod-gcp": "spillavim"
+    },
+    "ddl": "spill-av-im",
+    "porter": {
+      "dev-gcp": 54022,
+      "prod-gcp": 55022
+    }
+  },
+  "spinnvill": {
+    "repo": "spinnvill",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spinnvill",
+      "prod-gcp": "spinnvill"
+    },
+    "ddl": "spinnvill-felles",
+    "porter": {
+      "dev-gcp": 54023,
+      "prod-gcp": 55023
+    }
+  },
+  "spleis-testdata": {
+    "repo": "spleis-testdata",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "forsikring-replika-testdata"
+    },
+    "ddl": "forsikring-replika-testdata",
+    "porter": {
+      "dev-gcp": 54025
+    }
+  },
+  "spock": {
+    "repo": "spock",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spock",
+      "prod-gcp": "spock"
+    },
+    "ddl": "spock",
+    "porter": {
+      "dev-gcp": 54026,
+      "prod-gcp": 55026
+    }
+  },
+  "spoiler": {
+    "repo": "spoiler",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spoiler",
+      "prod-gcp": "spoiler"
+    },
+    "ddl": "spoiler",
+    "porter": {
+      "dev-gcp": 54027,
+      "prod-gcp": 55027
+    }
+  },
+  "spokelse": {
+    "repo": "spokelse",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spokelse",
+      "prod-gcp": "spokelse"
+    },
+    "ddl": "spokelse",
+    "porter": {
+      "dev-gcp": 54028,
+      "prod-gcp": 55028
+    }
+  },
+  "spoogle": {
+    "repo": "spoogle",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spoogle",
+      "prod-gcp": "spoogle"
+    },
+    "ddl": "spoogle-backend",
+    "porter": {
+      "dev-gcp": 54029,
+      "prod-gcp": 55029
+    }
+  },
+  "sporhund": {
+    "repo": "sporhund",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "sporhund",
+      "prod-gcp": "sporhund"
+    },
+    "ddl": "sporhund",
+    "porter": {
+      "dev-gcp": 54030,
+      "prod-gcp": 55030
+    }
+  },
+  "sporing": {
+    "repo": "sporing",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "sporing",
+      "prod-gcp": "sporing"
+    },
+    "ddl": "sporing",
+    "porter": {
+      "dev-gcp": 54031,
+      "prod-gcp": 55031
+    }
+  },
+  "spotlight": {
+    "repo": "spotlight",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spotlight",
+      "prod-gcp": "spotlight"
+    },
+    "ddl": "spotlight",
+    "porter": {
+      "dev-gcp": 54032,
+      "prod-gcp": 55032
+    }
+  },
+  "spre-gosys": {
+    "repo": "spre",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spre-gosys",
+      "prod-gcp": "spre-gosys"
+    },
+    "ddl": "gosys",
+    "porter": {
+      "dev-gcp": 54033,
+      "prod-gcp": 55033
+    }
+  },
+  "spre-oppgaver": {
+    "repo": "spre",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spre-oppgaver",
+      "prod-gcp": "spre-oppgaver"
+    },
+    "ddl": "oppgaver",
+    "porter": {
+      "dev-gcp": 54034,
+      "prod-gcp": 55034
+    }
+  },
+  "spre-styringsinfo": {
+    "repo": "spre",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spre-styringsinfo",
+      "prod-gcp": "spre-styringsinfo"
+    },
+    "ddl": "styringsinfo",
+    "porter": {
+      "dev-gcp": 54035,
+      "prod-gcp": 55035
+    }
+  },
+  "spregulering": {
+    "repo": "spregulering",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "spregulering",
+      "prod-gcp": "spregulering"
+    },
+    "ddl": "spregulering",
+    "porter": {
+      "dev-gcp": 54036,
+      "prod-gcp": 55036
+    }
+  },
+  "sprute": {
+    "repo": "sprute",
+    "team": "tbd",
+    "databaser": {
+      "dev-gcp": "sprute",
+      "prod-gcp": "sprute"
+    },
+    "ddl": "sprute",
+    "porter": {
+      "dev-gcp": 54037,
+      "prod-gcp": 55037
+    }
+  }
+}

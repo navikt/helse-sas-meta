@@ -101,3 +101,28 @@ biblioteksbruk:
 [group('Verktøy')]
 finnfnr:
     @meta --parallel exec -- sh -c "git log -p | grep -E '\b[0-9]{11}\b' || true"
+
+# setter opp alt for IntelliJ i alle repoene: SQL-kodehjelp og datakilder, navnekonvensjoner og norsk ordbok
+[group('beta: Eirik eksperimenterer')]
+idea *repoer: (idea-sql repoer) (idea-navnekonvensjoner repoer) (idea-ordbok repoer)
+
+# setter opp SQL-kodehjelp i IntelliJ fra Flyway-migreringene og datakilder mot dev og prod i alle repoene
+[group('beta: Eirik eksperimenterer')]
+idea-sql *repoer:
+    @node {{ justfile_directory() }}/scripts/idea-oppsett/index.mjs sql {{ repoer }}
+
+# setter navnekonvensjoner for Kotlin i IntelliJ som tillater æøå, i alle Gradle-repoene
+[group('beta: Eirik eksperimenterer')]
+idea-navnekonvensjoner *repoer:
+    @node {{ justfile_directory() }}/scripts/idea-oppsett/index.mjs navnekonvensjoner {{ repoer }}
+
+# legger til en norsk ordbok i stavekontrollen i IntelliJ, i alle repoene
+[group('beta: Eirik eksperimenterer')]
+idea-ordbok *repoer:
+    @node {{ justfile_directory() }}/scripts/idea-oppsett/index.mjs ordbok {{ repoer }}
+
+# starter nais cloudsql proxy mot databasen til <app> i <miljø> (dev eller prod, standard er dev) på porten IntelliJ-datakilden bruker
+[group('beta: Eirik eksperimenterer')]
+[positional-arguments]
+db app miljo='dev' *flagg:
+    @node {{ justfile_directory() }}/scripts/idea-oppsett/index.mjs proxy "$@"
