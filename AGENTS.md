@@ -14,6 +14,10 @@ Skriv `GLOSSARY.md`, ADR-er i `docs/adr/` og specer og tickets i `navikt/sas-iss
 
 Følg [gitmoji-commit](.github/skills/gitmoji-commit/SKILL.md) når du skriver commit-meldinger, committer eller squasher commits.
 
+## Lærdom
+
+Skriv lærdom som skal gjelde senere økter, inn i repoet: konvensjoner i `AGENTS.md` eller en skill, domenekunnskap i `GLOSSARY.md` eller en ADR. Copilot-minne er skrudd av for sas-meta, så bruk aldri `store_memory` eller `vote_memory`.
+
 ## Team
 
 `docs/agents/team.json` har navn, GitHub-brukernavn og e-post for folk i teamet. Bruk den når du skal navngi deltakere, forfattere av ADR-er eller medforfattere av commits. Se `docs/agents/team.md`.
