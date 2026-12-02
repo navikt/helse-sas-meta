@@ -9,7 +9,7 @@ Dette dokumentet beskriver hvordan Speil sender brukerhendelser til Innblikk, Na
 - Sporingen er bare slått på lokalt og i dev. I prod laster Speil ikke sporingsskriptet. Vi venter på godkjenning før vi skrur det på.
 - Speil sender navngitte hendelser som «person åpnet», «vedtak fattet» og «skjema validering feilet». Hendelsene har bare faste verdier som enum-er, tall og ja/nei. Ingen fritekst, fødselsnummer, navn eller NAV-ident.
 - Hendelser om samme sykmeldte henger sammen gjennom en tilfeldig ID som bare finnes i nettleseren til saksbehandleren. Verken Innblikk eller Speil kan regne seg tilbake fra ID-en til personen.
-- Innblikk kjenner igjen saksbehandleren ut fra IP-adresse og nettleser. Hvis det viser seg for grovt til å følge en saksbehandler over tid, lager spesialist en nøkkel-hash (HMAC) av NAV-identen med en hemmelig nøkkel som bare finnes på serveren.
+- Innblikk kjenner igjen saksbehandleren gjennom en analyse-ID. Speil-serveren lager den som en nøkkel-hash (HMAC) av NAV-identen og dagens dato, med en hemmelig nøkkel som bare finnes på serveren. ID-en byttes hver dag, så vi kan telle saksbehandlere per dag, men ikke følge én saksbehandler fra dag til dag.
 - Pseudonymer hindrer ikke at noen med tilgang til logger eller database kan finne personen ved å sammenligne tidspunkter. Dataene i Innblikk er derfor personopplysninger, og vi behandler dem som det.
 - Vi utvider med flere hendelser ved behov, for eksempel oppgavetype og egenskaper på saken, og hvilke varsler saksbehandlerne ser og klikker på.
 
@@ -23,7 +23,8 @@ Koden ligger i Speil:
 
 - `src/app/layout.tsx` laster skriptet og registrerer `innblikkBeforeSend` som `data-before-send`.
 - `src/observability/hendelser.ts` definerer alle hendelser og typene deres. Det er bare mulig å sende hendelser som står her.
-- `src/observability/innblikk.ts` lager ID-en for den sykmeldte og legger den på hendelsene.
+- `src/observability/innblikk.ts` lager ID-en for den sykmeldte og legger den og analyse-ID-en til saksbehandleren på hendelsene.
+- `src/observability/analyseId.ts` lager analyse-ID-en til saksbehandleren på serveren.
 
 Vi følger taksonomien i `@navikt/analytics-types` der den har en passende hendelse, for eksempel for skjemaer og modaler. Resten er egne hendelser for saksbehandling.
 
@@ -83,32 +84,35 @@ Vi kunne fått en ID som er stabil over tid og på tvers av saksbehandlere ved �
 
 ## Hvordan Innblikk kjenner igjen saksbehandleren
 
-Speil kaller ikke `sporing.identify()`, så Innblikk må kjenne igjen saksbehandleren på egen hånd. Ifølge dokumentasjonen i [navikt/reops-meta](https://github.com/navikt/reops-meta/tree/main/docs/app):
+Uten egen ID kjenner Innblikk igjen saksbehandleren ut fra sesjonen. Ifølge dokumentasjonen i [navikt/reops-meta](https://github.com/navikt/reops-meta/tree/main/docs/app):
 
 - `reops-event-proxy` regner ut `session_id` og `visit_id` fra IP-adressen, `User-Agent` og nettsted-ID-en. IP-adressen lagres ikke.
 - `session_id` er saltet med et salt som byttes hver kalendermåned. Den er stabil gjennom måneden så lenge IP og `User-Agent` er uendret.
 - `visit_id` bytter hver hele time (UTC).
 
-For saksbehandlere er dette trolig for grovt. Mange saksbehandlere går ut mot internett fra de samme IP-adressene og har samme nettleserversjon fra Navs utrulling. Da kan flere saksbehandlere få samme `session_id`. Samme saksbehandler får dessuten ny `session_id` når IP-adressen endrer seg, for eksempel mellom kontor og hjemmekontor, og ved hvert månedsskifte. Vi sjekker dette i dev før vi bestemmer oss.
+Det holdt ikke for saksbehandlere. Innblikk viste rundt 12 unike saksbehandlere, mens nærmere 300 bruker Speil. Mange saksbehandlere går ut mot internett fra de samme IP-adressene og har samme nettleserversjon fra Navs utrulling, og får da samme `session_id`.
 
-### Løsningen hvis sesjonen ikke holder
+### Analyse-ID
 
-Spesialist lager en analyse-ID for den innloggede saksbehandleren, og Speil sender den med `sporing.identify()` før første hendelse:
+Speil-serveren lager en analyse-ID for den innloggede saksbehandleren når siden lastes (navikt/sas-issues#542):
 
 ```
-analyseId = HMAC-SHA256(nøkkel, NAVident)
+analyseId = HMAC-SHA256(nøkkel, NAVident + ":" + YYYYMMDD)
 ```
 
-- Nøkkelen er en Nais-secret i spesialist. Den kommer aldri til nettleseren.
-- Spesialist tar NAV-identen fra tokenet, ikke fra forespørselen. En saksbehandler kan bare få sin egen analyse-ID.
-- Vi koder ID-en med bare bokstaver, slik at personvernfilteret ikke fjerner den.
-- Spesialist logger ikke analyse-ID-en sammen med NAV-identen.
+- Datoen er dagens dato i norsk tid. Saksbehandleren får ny analyse-ID hver dag. Vi kan telle unike saksbehandlere per dag, men ikke følge én saksbehandler over flere dager. Har saksbehandleren Speil åpent over midnatt, beholder hen gårsdagens ID til siden lastes på nytt.
+- Nøkkelen ligger i en egen Nais-secret, `speil-innblikk-navident-salt`, som miljøvariabelen `INNBLIKK_NAVIDENT_SALT`. Den leses bare på serveren og kommer aldri til nettleseren.
+- Serveren tar NAV-identen fra det validerte tokenet, ikke fra forespørselen. En saksbehandler kan bare få sin egen analyse-ID.
+- ID-en er de første 128 bitene av HMAC-en, kodet med bokstavene a–p, slik at personvernfilteret ikke fjerner den.
+- Speil logger ikke analyse-ID-en.
+- Speil legger analyse-ID-en som `id` på hver hendelse i `innblikkBeforeSend`. Det er det samme som `sporing.identify()` gjør, men da er ID-en med fra første sidevisning. Innblikk lagrer den som `distinctId`.
+- Secreten må finnes i både dev og prod før Speil deployes, ellers starter ikke Speil. Lokalt og med mock finnes ikke nøkkelen, og da sender Speil hendelsene uten analyse-ID.
 
-Innblikk lagrer verdien fra `identify()` som `distinctId` uten hashing eller salt. Derfor må ID-en være pseudonymisert før den forlater spesialist.
+Innblikk lagrer `distinctId` uten hashing eller salt. Derfor må ID-en være pseudonymisert før den forlater serveren.
 
 syfomodiaperson gjør noe lignende, men hasher NAV-identen med SHA-256 i nettleseren uten salt ([`src/utils/umami.ts`](https://github.com/navikt/syfomodiaperson/blob/main/src/utils/umami.ts)). En NAV-ident er én bokstav og seks sifre, altså rundt 26 millioner mulige verdier. Alle som ser hashen, kan prøve alle identer på noen sekunder. Med HMAC og en hemmelig nøkkel må man ha nøkkelen for å gjøre det samme.
 
-Vi bytter ikke nøkkelen rutinemessig, fordi det bryter analyser over tid. Sletter vi nøkkelen, kan ingen lenger knytte analyse-ID-ene til saksbehandlere.
+Sletter vi nøkkelen, kan ingen lenger knytte analyse-ID-ene til saksbehandlere.
 
 ## Tellinger
 
@@ -155,7 +159,7 @@ Hvor mange stopper underveis, og hva er `utfall` på `person forlatt` for dem so
 - Tid i skjemaer: tiden fra `skjema åpnet` til `skjema fullført` per `skjemanavn`.
 - Tid i godkjenningsmodalen: `varighetMs` på `modal lukket`.
 
-Med analyse-ID for saksbehandleren kan vi også se hvor lang tid nye saksbehandlere bruker sammenlignet med erfarne, og om tiden går ned etter endringer i Speil. Vi bruker tallene til å forbedre Speil og saksbehandlingen, ikke til å måle enkeltpersoner.
+Med analyse-ID-en kan vi telle unike saksbehandlere per dag og se fordelingen av tid og handlinger mellom saksbehandlere samme dag. Fordi ID-en byttes hver dag, kan vi ikke følge én saksbehandler over tid, for eksempel for å sammenligne nye og erfarne saksbehandlere. Vi bruker tallene til å forbedre Speil og saksbehandlingen, ikke til å måle enkeltpersoner.
 
 ## Tidspunkter kan avsløre hvem som står bak
 
@@ -201,5 +205,4 @@ Det gjør at vi kan se:
 ## Før vi slår på i prod
 
 - Godkjenning av behandlingen, inkludert vurdering av personvern for saksbehandlerne og de sykmeldte.
-- Sjekk i dev om `session_id` holder til å følge en saksbehandler, og lag analyse-ID i spesialist hvis den ikke gjør det.
 - Fjerne `erUtvikling`-sjekken rundt skriptet i `layout.tsx`. Prod får da `sporing.js` og nettsted-ID-en i `envs/.env.production`.
