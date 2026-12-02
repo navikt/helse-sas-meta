@@ -6,6 +6,7 @@ Dette dokumentet beskriver hvordan Speil sender brukerhendelser til Innblikk, Na
 
 ## Sammendrag
 
+- Speil laster sporingsskriptet først når brukertilgangen er hentet og saksbehandleren har skrivetilgang (`SKRIV`). Dermed slipper den første sidevisningen gjennom, også ved landing på `/`. Tilgangen sjekkes før skriptet lastes, ikke ved hver sending.
 - Sporingen er bare slått på lokalt og i dev. I prod laster Speil ikke sporingsskriptet. Vi venter på godkjenning før vi skrur det på.
 - Speil sender navngitte hendelser som «person åpnet», «vedtak fattet» og «skjema validering feilet». Hendelsene har bare faste verdier som enum-er, tall og ja/nei. Ingen fritekst, fødselsnummer, navn eller NAV-ident.
 - Hendelser om samme sykmeldte henger sammen gjennom en tilfeldig ID som bare finnes i nettleseren til saksbehandleren. Verken Innblikk eller Speil kan regne seg tilbake fra ID-en til personen.
@@ -21,7 +22,8 @@ Dev har bare syntetiske testpersoner. Saksbehandlerne i dev er utviklere og test
 
 Koden ligger i Speil:
 
-- `src/app/layout.tsx` laster skriptet og registrerer `innblikkBeforeSend` som `data-before-send`.
+- `src/app/layout.tsx` sender nettsted-ID-en til klienten gjennom `src/app/providers.tsx`.
+- `src/observability/InnblikkScript.tsx` laster skriptet etter at skrivetilgangen er bekreftet og registrerer `innblikkBeforeSend` som `data-before-send`.
 - `src/observability/hendelser.ts` definerer alle hendelser og typene deres. Det er bare mulig å sende hendelser som står her.
 - `src/observability/innblikk.ts` lager ID-en for den sykmeldte og legger den og analyse-ID-en til saksbehandleren på hendelsene.
 - `src/observability/analyseId.ts` lager analyse-ID-en til saksbehandleren på serveren.
@@ -205,4 +207,4 @@ Det gjør at vi kan se:
 ## Før vi slår på i prod
 
 - Godkjenning av behandlingen, inkludert vurdering av personvern for saksbehandlerne og de sykmeldte.
-- Fjerne `erUtvikling`-sjekken rundt skriptet i `layout.tsx`. Prod får da `sporing.js` og nettsted-ID-en i `envs/.env.production`.
+- Sette `NEXT_INNBLIKK_CODE` i prod. Speil laster da `sporing.js`, men bare for saksbehandlere med skrivetilgang.
