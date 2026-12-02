@@ -267,6 +267,8 @@ Copy these **byte for byte** from `sp-forsikring`, overwriting whatever is there
 - `.github/workflows/standard-dependency-submission.yml`
 - `.github/workflows/standard-pr.yml`
 - `.github/workflows/copilot-setup-steps.yml`
+- `.run/Alle tester.run.xml` (IntelliJ run configuration for `./gradlew test`). Skip it when the
+  repo already has a run configuration for all tests in `.run/` or `.idea/runConfigurations/`.
 
 `gradle.properties` is **merged**, not replaced: keep existing entries and ensure it contains
 
