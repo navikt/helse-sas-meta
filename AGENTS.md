@@ -2,6 +2,12 @@
 
 Alle repoer som nevnes i specer, tickets og ADR-er, er sjekket ut i `./<repo>` under sas-meta. Les dem der.
 
+## Issuenumre
+
+Repoene i `.meta.yaml`, både sas-meta og app-repoene, bruker `navikt/sas-issues` som issue-tracker. Skriv issuenumrene våre alltid som `navikt/sas-issues#481`: i svar til brukeren, i commit-meldinger og i PR-er. Når du gjengir, siterer eller oppsummerer issuer, gjør du om hver `#481` fra issueteksten til `navikt/sas-issues#481`.
+
+Issuer i andre repoer lenker du som vanlig, for eksempel `navikt/nais#123`.
+
 ## Folketrygdloven kapittel 8
 
 Lovteksten og rundskrivet til kapittel 8 ligger i `docs/`. Når noen viser til en paragraf som § 8-2 eller 8-2, eller spør hva sykepengereglene sier, skal du slå opp i kildene etter [skillen for folketrygdloven](.github/skills/folketrygdloven/SKILL.md) før du svarer.
@@ -43,9 +49,7 @@ Disse skillene er hentet fra [mattpocock/skills](https://github.com/mattpocock/s
 
 ### Issue tracker
 
-Specer og tickets er GitHub-issues i `navikt/sas-issues`, som er eneste kilde til innhold, status og avhengigheter. En spec har labelene `spec-issue` og `epic:<spec-slug>`, og ticketene fra den har `spec-ticket` og `epic:<spec-slug>` og er sub-issues av specen. Se `docs/agents/issue-tracker.md`.
-
-`navikt/sas-issues` er issue-trackeren for alle repoene, både sas-meta og de klonede app-repoene. Et issuenummer betyr derfor alltid et issue i `navikt/sas-issues`. Utenfor `navikt/sas-issues` skriver du det som `navikt/sas-issues#<n>`, også i svar til brukeren, i commit-meldinger og i PR-er. En bar `#<n>` lenker til repoet du står i.
+Specer og tickets er GitHub-issues i `navikt/sas-issues`, som er eneste kilde til innhold, status og avhengigheter. En spec har labelene `spec-issue` og `epic:<spec-slug>`, og ticketene fra den har `spec-ticket` og `epic:<spec-slug>` og er sub-issues av specen. Se `docs/agents/issue-tracker.md`, og [Issuenumre](#issuenumre) for hvordan du skriver issuenumre.
 
 ### Faser
 
