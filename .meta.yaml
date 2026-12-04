@@ -9,6 +9,7 @@
     "redteam": "git@github.com:navikt/helse-redteam.git",
     "risk-mock": "git@github.com:navikt/helse-risk-mock.git",
     "sas-issues": "git@github.com:navikt/sas-issues.git",
+    "sas-whiteboard": "git@github.com:navikt/helse-sas-whiteboard.git",
     "sp-andre-ytelser": "git@github.com:navikt/sp-andre-ytelser.git",
     "sp-avslagsdager": "git@github.com:navikt/sp-avslagsdager.git",
     "sp-bakrommet": "git@github.com:navikt/sp-bakrommet.git",
