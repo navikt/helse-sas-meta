@@ -79,4 +79,8 @@ Hver endring under «Annet nytt for brukerne» og «Under panseret» starter med
 
 Gi epicene navn som en saksbehandler forstår: «Sykepengegrunnlaget fastsettes i en egen app», ikke tittelen på specen ordrett. Unngå appnavn der de ikke hjelper leseren; når du trenger dem, si hva appen gjør. Hold hver epic og hver endring til én eller to setninger, og hele meldingen til omtrent en skjermlengde.
 
-Vis meldingen i en kodeblokk så brukeren kan kopiere den, og lagre den i `/tmp/changelog-<fra>.txt`.
+Vis meldingen i en kodeblokk så brukeren kan kopiere den, og lagre den i `/tmp/changelog-<fra>.txt`. Avslutt svaret med kommandoen som kopierer filen til clipboardet fra en terminal utenfor sandkassen, med det faktiske filnavnet:
+
+```sh
+pbcopy < /tmp/changelog-<fra>.txt
+```
