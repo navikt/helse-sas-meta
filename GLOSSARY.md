@@ -117,12 +117,16 @@ En dag der et løpende vilkår må vurderes av saksbehandler før vedtaket kan f
 _Unngå_: Åpen dag, vurderingsbehov (behov betyr noe annet på rapiden), syk utenfor EØS (dagtypen fjernes fra Spleis)
 
 **Grunnlag for løpende vilkår**:
-Det sp-avslagsdager svarer når Spleis beregner en periode: dagene med oppgitt utlandsopphold, dagene til vurdering, de gjeldende vurderingene av løpende vilkår, avslagsdagene, avbruddene etter § 8-15 og varslene, sammen med søknadene og tidslinjene svaret bygde på. Et grunnlag endres aldri. Samme behov og samme gjeldende vurderinger gir samme grunnlag, og en ny vurdering gir et nytt. ID-en heter `grunnlagForLøpendeVilkårId` og peker på hele grunnlaget, også når det ikke har avslagsdager. Grunnlaget dekker alle løpende vilkår i sp-avslagsdager, med én del per vilkår.
+Det sp-avslagsdager svarer når Spleis beregner en periode: dagene med oppgitt utlandsopphold, dagene til vurdering, de gjeldende vurderingene av løpende vilkår, avslagsdagene og varslene, sammen med søknadene og tidslinjene svaret bygde på. Et grunnlag endres aldri. Samme behov og samme gjeldende vurderinger gir samme grunnlag, og en ny vurdering gir et nytt. ID-en heter `grunnlagForLøpendeVilkårId` og peker på hele grunnlaget, også når det ikke har avslagsdager. Grunnlaget dekker alle løpende vilkår i sp-avslagsdager, med én del per vilkår.
 _Unngå_: Avslagsdageroppslag, oppslag, løsning (det er meldingen på rapiden), snapshot
 
 **Avbrutt arbeidsforhold (§ 8-15)**:
-Et arbeidsforhold som anses som midlertidig avbrutt fordi personen har hatt ugyldig opphold utenfor EØS i mer enn 14 dager. For en arbeidstaker gjelder avbruddet fra den 15. sammenhengende avslagsdagen etter § 8-9. For en selvstendig næringsdrivende gjelder det fra den første avslagsdagen, etter rundskrivet. Rekken telles fra skjæringstidspunktet, helgedager teller, og et hull, for eksempel ferie, bryter den. Retten til sykepenger som arbeidstaker faller bort etter avbruddet.
+Et arbeidsforhold som anses som midlertidig avbrutt etter § 8-15 andre ledd. Opphold utenfor EØS uten rett til sykepenger gir ikke lenger avbrudd av seg selv. Det gir avbrudd når oppholdet varer mer enn 14 dager og sykefraværet ikke er lovlig dokumentert. Saksbehandler vurderer det, ikke systemet (ADR 0027). Retten til sykepenger som arbeidstaker faller bort etter avbruddet. Gjelder bare arbeidstakere. For en selvstendig næringsdrivende skal ethvert opphold utenfor EØS uten rett til sykepenger vurderes etter § 8-47.
 _Unngå_: Brudd, opphør
+
+**Lovlig dokumentert sykefravær (§ 8-15)**:
+Sykefravær under et opphold utenfor EØS uten rett til sykepenger, der det er sannsynliggjort at personen var borte fra arbeid på grunn av egen sykdom. Da er arbeidsforholdet ikke avbrutt, selv om dagene er avslått etter § 8-9. Det er en annen vurdering enn om oppholdet er godkjent etter § 8-9.
+_Unngå_: Godkjent opphold, gyldig opphold
 
 ### Andre ytelser
 

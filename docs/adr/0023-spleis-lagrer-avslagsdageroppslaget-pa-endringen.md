@@ -28,6 +28,8 @@ Spleis får ikke dagtypen «Syk utenfor EØS» (ADR 0016). Den finnes bare hos y
 
 ## Avbrutt arbeidsforhold etter § 8-15
 
+_Denne delen er erstattet av [ADR 0027](0027-saksbehandler-vurderer-avbrudd-etter-8-15.md). sp-avslagsdager teller ikke avbrudd, og RV_SØ_57 innføres ikke. Saksbehandler vurderer § 8-15 og § 8-47._
+
 Et ugyldig opphold utenfor EØS i mer enn 14 dager gjør at arbeidsforholdet anses som midlertidig avbrutt etter § 8-15. sp-avslagsdager teller sammenhengende avslagsdager etter § 8-9 fra skjæringstidspunktet til slutten av beregningsperioden. Helgedager teller. Et hull, for eksempel ferie, bryter rekken. For en arbeidstaker gjelder avbruddet fra den 15. dagen i rekken. For en selvstendig næringsdrivende gjelder det fra den første avslagsdagen. Den regelen står i rundskrivet, ikke i loven, og koden viser til rundskrivet.
 
 Grunnlaget har avbruddene per yrkesaktivitet, og løsningen gir varselet RV_SØ_57 for yrkesaktiviteten. Etter avbruddet skal det vurderes om personen har rett til sykepenger som inaktiv (§ 8-47). Det støtter vi ikke ennå, så saken må kastes ut. Spesialist sperrer godkjenning, og Speil sier at saken må kastes ut. Avbruddet endrer ikke beregningen i Spleis.
