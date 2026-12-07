@@ -18,6 +18,9 @@
 #   scripts/sjekk-pnpm-prosjekter.sh              # alle pnpm-prosjektene
 #   scripts/sjekk-pnpm-prosjekter.sh speil web    # bare prosjektene i disse repoene
 #
+# Hvert steg vises som ✓ eller ✗. Ved feil vises slutten av utskriften fra steget,
+# og hele utskriften fra alle stegene lagres i $TMPDIR/check-pnpm.log.
+#
 # Krever et token for npm.pkg.github.com i ~/.npmrc, for @navikt-pakkene.
 
 set -uo pipefail
@@ -43,12 +46,36 @@ felt() {
   node -e "const p=require('./$1/package.json'); const v=$2; if (v) console.log(v)"
 }
 
+tmp="${TMPDIR:-/tmp}"
+logg="${tmp%/}/check-pnpm.log"
+: > "$logg"
+steglogg=$(mktemp)
+trap 'rm -f "$steglogg"' EXIT
+
+# Kjører ett steg og viser bare ✓ eller ✗. Ved feil vises slutten av utskriften.
+# All utskrift, også stderr, havner i $logg.
+steg() {
+  local navn="$1"; shift
+  printf '  %-10s ' "$navn"
+  { echo; echo "----- $dir: $navn -----"; } >> "$logg"
+  if "$@" > "$steglogg" 2>&1; then
+    cat "$steglogg" >> "$logg"
+    echo "✓"
+  else
+    cat "$steglogg" >> "$logg"
+    echo "✗"
+    if [[ -t 1 ]]; then
+      tail -n 30 "$steglogg" | sed 's/^/      │ /'
+    else
+      tail -n 30 "$steglogg" | sed -E $'s/\x1b\\[[0-9;]*m//g; s/^/      │ /'
+    fi
+    return 1
+  fi
+}
+
 resultat=()
 feilet=0
 for dir in "${prosjekter[@]}"; do
-  echo
-  echo "=================== $dir ==================="
-
   pnpm_versjon=$(felt "$dir" "(p.packageManager||'').match(/^pnpm@([^+]+)/)?.[1]")
   node_versjon=$(felt "$dir" "(p.engines?.node||'').match(/\d+/)?.[0]")
   pnpm=(npx -y "pnpm@${pnpm_versjon:-latest}" -C "$dir")
@@ -56,11 +83,14 @@ for dir in "${prosjekter[@]}"; do
     pnpm=(mise exec "node@$node_versjon" -- "${pnpm[@]}")
   fi
 
+  echo
+  echo "$dir (pnpm ${pnpm_versjon:-latest}, node ${node_versjon:-lokal})"
+
   feil=()
-  if "${pnpm[@]}" install --frozen-lockfile; then
+  if steg install "${pnpm[@]}" install --frozen-lockfile; then
     for skript in tsc typecheck lint test; do
       [[ -n "$(felt "$dir" "p.scripts?.['$skript']")" ]] || continue
-      "${pnpm[@]}" run "$skript" || feil+=("$skript")
+      steg "$skript" "${pnpm[@]}" run "$skript" || feil+=("$skript")
     done
   else
     feil+=(install)
@@ -69,13 +99,15 @@ for dir in "${prosjekter[@]}"; do
   if [[ ${#feil[@]} -eq 0 ]]; then
     status="✅"
   else
-    status="❌ ${feil[*]}"
+    status="❌"
     feilet=1
   fi
-  resultat+=("$status $dir (pnpm ${pnpm_versjon:-latest}, node ${node_versjon:-lokal})")
+  resultat+=("$status $dir${feil[*]:+: ${feil[*]}}")
 done
 
 echo
-echo "=================== Oppsummering ==================="
-printf '%s\n' "${resultat[@]}"
+echo "Oppsummering"
+printf '  %s\n' "${resultat[@]}"
+echo
+echo "Hele loggen: $logg"
 exit $feilet
