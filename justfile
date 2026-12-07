@@ -6,15 +6,15 @@ meta_project := file_name(justfile_directory())
 default:
     @just --list --unsorted
 
-# puller alle repoene og viser nye commits siden forrige `just pull`
+# puller alle repoene, også metarepoet, og viser nye commits siden forrige `just pull`
 [group('Git')]
 pull:
     @{{ justfile_directory() }}/scripts/pull-and-describe.sh
 
-# puller alle repoene uten utskrift, bortsett fra hvilke som feilet
+# puller alle repoene, også metarepoet, uten utskrift, bortsett fra hvilke som feilet
 [group('Git')]
 pull-quiet:
-    @meta -s --parallel --exclude . exec git pull --all --rebase --autostash
+    @meta -s --parallel exec git pull --all --rebase --autostash
 
 # viser upushede commits repo for repo og spør om hvert repo skal pushes
 [group('Git')]
@@ -52,10 +52,10 @@ list-changes:
         true \
         '
 
-# pusher alle repoene uten å spørre (se prepush-review)
+# pusher alle repoene, også metarepoet, uten å spørre (se prepush-review)
 [group('Git')]
 push:
-    @meta --exclude . exec git push
+    @meta exec git push
 
 # forkaster unstaged endringer i trackede filer i alle repoene (git checkout .)
 [group('Git')]

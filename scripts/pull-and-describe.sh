@@ -5,6 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 STATE_FILE="$SCRIPT_DIR/.pull-state"
 
 find_repos() {
+    echo "$SCRIPT_DIR/"
     jq -r '.projects | keys[]' "$SCRIPT_DIR/.meta.yaml" | while IFS= read -r name; do
         if [ -d "$SCRIPT_DIR/$name/.git" ]; then
             echo "$SCRIPT_DIR/$name/"
