@@ -47,12 +47,13 @@ Utelat minor- og patch-oppgraderinger, refaktoreringer uten synlig effekt, teste
 
 Skriv på norsk bokmål og etter klarspråk-prinsippene. Bruk Slack-formatet `mrkdwn`: `*fet*` og `_kursiv_`. Markdown-overskrifter (`#`) og `**fet**` virker ikke i Slack. Meldingen har ingen lenker og ingen issuenumre.
 
-Meldingen skal være luftig: tom linje mellom hver epic og hver endring, ingen punktlister.
+Meldingen skal være luftig: tom linje mellom hver epic og hver endring, og to tomme linjer over hver seksjonsoverskrift. Seksjonsoverskriftene «Epics», «Annet nytt for brukerne» og «Under panseret» er fete, og det er tittelen på hver epic også. Ingen punktlister.
 
 Mal:
 
 ```
 :newspaper: *Ukas endringer i SAS – uke <ukenummer> (<fra>–<til>)*
+
 
 :rocket: *Epics*
 
@@ -62,15 +63,18 @@ Mal:
 *<Neste epic>* – 30 av 49 oppgaver ferdig
 <hva som ble ferdig og hva det betyr>.
 
+
 :sparkles: *Annet nytt for brukerne*
 
 :bug: <endring>
 
 :lipstick: <endring>
 
+
 :hammer_and_wrench: *Under panseret*
 
 :recycle: <teknisk endring og hvorfor den er nyttig>
+
 
 :robot_face: <antall> automatiske avhengighetsoppdateringer<, og major-oppgraderinger av X og Y>.
 ```
