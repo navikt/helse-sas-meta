@@ -31,10 +31,10 @@ prepush-review:
 list-unpushed-commits:
     @meta --parallel exec -- sh -c 'git --no-pager log --oneline "@{u}..HEAD" 2>/dev/null || true'
 
-# viser koden i upushede commits i alle repoene, også metarepoet, uten å pushe (se prepush-review)
+# viser koden i upushede commits i alle repoene, også metarepoet, eller bare i repoene du nevner (. er metarepoet)
 [group('Git')]
-show-unpushed-commits:
-    @meta --sequential exec -- sh -c 'git --no-pager log --patch --stat "@{u}..HEAD" 2>/dev/null || true'
+show-unpushed-commits *repoer:
+    @meta {{ if repoer == "" { "" } else { "--include " + replace(replace_regex(repoer, '/\S*', ''), " ", ",") } }} --sequential exec -- sh -c 'git --no-pager log --patch --stat "@{u}..HEAD" 2>/dev/null || true'
 
 # viser ucommitede filer (staged, unstaged og untracked) i alle repoene, også metarepoet
 [group('Git')]
