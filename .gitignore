@@ -1,11 +1,10 @@
-.gradle
 .idea
-/build
 *.swp
 .pull-state
 /behovsakkumulator
 /dataprodukter
 /github-workflows
+/gjenstaende
 /gradle-plugins
 /helse
 /libs

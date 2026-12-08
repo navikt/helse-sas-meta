@@ -3,6 +3,7 @@
     "behovsakkumulator": "git@github.com:navikt/helse-behovsakkumulator.git",
     "dataprodukter": "git@github.com:navikt/helse-dataprodukter.git",
     "github-workflows": "git@github.com:navikt/sykepenger-github-workflows.git",
+    "gjenstaende": "git@github.com:navikt/sykepenger-gjenstaende.git",
     "gradle-plugins": "git@github.com:navikt/sykepenger-gradle-plugins.git",
     "helse": "git@github.com:navikt/helse.git",
     "libs": "git@github.com:navikt/sykepenger-libs.git",
