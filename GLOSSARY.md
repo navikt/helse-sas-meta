@@ -113,7 +113,7 @@ Saksbehandlerens vurdering av ett løpende vilkår for en mengde dager, med svar
 _Unngå_: Overstyring (brukes om endringer i Spleis' tidslinje), avslag
 
 **Dag til vurdering**:
-En dag der et løpende vilkår må vurderes av saksbehandler før vedtaket kan fattes. For oppholdskravet er det en dag der personen har oppgitt opphold utenfor EØS i minst én søknad, og minst én yrkesaktivitet har dagen som sykedag, arbeidsgiverdag eller foreldet sykedag, også i helgen. Ferie hos én yrkesaktivitet fjerner ikke behovet for vurdering hos de andre. Oppholdet i en søknad som er korrigert, regnes ikke med.
+En dag der et løpende vilkår må vurderes av saksbehandler før vedtaket kan fattes. For oppholdskravet er det en dag der personen har oppgitt opphold utenfor EØS i minst én søknad, og minst én yrkesaktivitet har dagen som sykedag, arbeidsgiverdag eller foreldet sykedag, også i helgen. Dagen er til vurdering for de yrkesaktivitetene som har en av disse dagtypene. Ferie hos én yrkesaktivitet fjerner ikke behovet for vurdering hos de andre. Oppholdet i en søknad som er korrigert, regnes ikke med.
 _Unngå_: Åpen dag, vurderingsbehov (behov betyr noe annet på rapiden), syk utenfor EØS (dagtypen fjernes fra Spleis)
 
 **Grunnlag for løpende vilkår**:
