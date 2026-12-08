@@ -12,17 +12,17 @@ sp-avslagsdager eier hele regelen. I behovet `Avslagsdager` sender Spleis beregn
 
 ## Grunnlaget for løpende vilkår
 
-Svaret på behovet er et grunnlag for løpende vilkår. Det har dagene med oppgitt utlandsopphold, dagene til vurdering, de gjeldende vurderingene, avslagsdagene, avbruddene etter § 8-15 og varslene, sammen med behovet det bygde på. Et grunnlag endres aldri og lagres som én rad med `jsonb` (CODING_STANDARDS).
+Svaret på behovet er et grunnlag for løpende vilkår. Det har dagene med oppgitt utlandsopphold, dagene til vurdering, de gjeldende vurderingene, avslagsdagene og avbruddene etter § 8-15, sammen med behovet det bygde på. Et grunnlag endres aldri og lagres som én rad med `jsonb` (CODING_STANDARDS).
 
-Grunnlaget dekker alle løpende vilkår som sp-avslagsdager eier. I dag er det bare oppholdskravet (§ 8-9). Et nytt vilkår får sin egen del i grunnlaget, med egne kilder, egne regler for dager til vurdering og egne varsler, men grunnlaget har fortsatt én ID. Avslagsdagene for alle vilkårene står i samme liste i løsningen, med vilkårskodene per dag. En dag kan dermed avslås etter flere vilkår.
+Grunnlaget dekker alle løpende vilkår som sp-avslagsdager eier. I dag er det bare oppholdskravet (§ 8-9). Et nytt vilkår får sin egen del i grunnlaget, med egne kilder og egne regler for dager til vurdering, men grunnlaget har fortsatt én ID. Avslagsdagene for alle vilkårene står i samme liste i løsningen, med vilkårskodene per dag. En dag kan dermed avslås etter flere vilkår.
 
 Samme behov og samme gjeldende vurderinger gir samme grunnlag. sp-avslagsdager sammenligner med det siste grunnlaget for personen og beregningsperioden. Er behovet og de gjeldende vurderingene like, svarer den med ID-en til det grunnlaget. Ellers lager den et nytt. En ny vurdering gir altså et nytt grunnlag, og et gammelt grunnlag viser fortsatt dagene som var til vurdering da.
 
-Løsningen gir ID-en til grunnlaget, `grunnlagForLøpendeVilkårId`, avslagsdagene med vilkårskoder og en liste over varsler per yrkesaktivitet. Spleis lagrer bare `grunnlagForLøpendeVilkårId` på endringen i behandlingen, ikke vurderingene eller utfallet per dag. Varselet har en generisk tekst. Spleis legger det på vedtaksperioden for yrkesaktiviteten, og det er høyst én slik periode i en beregningsperiode.
+Løsningen gir ID-en til grunnlaget, `grunnlagForLøpendeVilkårId`, og avslagsdagene med vilkårskoder. Spleis lagrer bare `grunnlagForLøpendeVilkårId` på endringen i behandlingen, ikke vurderingene eller utfallet per dag. Løsningen gir ingen varsler. Spesialist legger på RV_SØ_8 ut fra grunnlaget når godkjenningsbehovet kommer (alternativ F i navikt/sas-issues#486). Varselet havner på behandlingene i behandlingspakken for yrkesaktivitetene som er syke på minst én dag til vurdering, ellers på perioden i godkjenningsbehovet. Varselet har en generisk tekst.
 
 Når en dag har en gjeldende vurdering, blir den ikke dag til vurdering igjen fordi en ny søknad oppgir opphold samme dag. Sene og korrigerte søknader trenger ingen egen melding fra sp-avslagsdager. Spleis beregner på nytt og sender et nytt behov. `avslagsdager_endret` brukes bare når saksbehandler vurderer dager.
 
-Spleis sender `grunnlagForLøpendeVilkårId` i `godkjenningsbehov`. Spesialist slår opp grunnlaget i sp-avslagsdager selv og stoler ikke på det Speil sender. Spesialist sperrer godkjenning og sending til beslutter så lenge grunnlaget har dager til vurdering for personen. Spleis deaktiverer ikke varselet. Saksbehandler markerer det som vurdert i Spesialist, og Speil hindrer avkryssing så lenge det er dager til vurdering. Spesialist sperrer ikke avkryssingen, fordi sperren på godkjenning hindrer at vedtaket fattes, og sperren på sending til beslutter hindrer at beslutter får en sak som ikke er ferdig vurdert. Speil viser bare dagene i grunnlaget som ligger i vedtaksperioden. Spleis godkjenner perioder i rekkefølge, så den tidligste perioden med dager til vurdering sperres først.
+Spleis sender `grunnlagForLøpendeVilkårId` i `godkjenningsbehov`. Spesialist slår opp grunnlaget i sp-avslagsdager selv og stoler ikke på det Speil sender. Så lenge grunnlaget har dager til vurdering for personen, stopper Spesialist automatisk godkjenning og sperrer godkjenning og sending til beslutter. Har et nytt grunnlag ingen dager til vurdering for en yrkesaktivitet, deaktiverer Spesialist RV_SØ_8 for yrkesaktiviteten. Saksbehandler markerer det som vurdert i Spesialist, og Speil hindrer avkryssing så lenge det er dager til vurdering. Spesialist sperrer ikke avkryssingen, fordi sperren på godkjenning hindrer at vedtaket fattes, og sperren på sending til beslutter hindrer at beslutter får en sak som ikke er ferdig vurdert. Speil viser bare dagene i grunnlaget som ligger i vedtaksperioden. Spleis godkjenner perioder i rekkefølge, så den tidligste perioden med dager til vurdering sperres først.
 
 Spleis får ikke dagtypen «Syk utenfor EØS» (ADR 0016). Den finnes bare hos yrkesaktiviteten som oppga oppholdet, og ferie vinner over den. Dermed forsvinner oppholdet hos a1, og a2 og a3 får det aldri. Dagtypen migreres bort fra sykdomstidslinjene.
 
@@ -36,7 +36,7 @@ Grunnlaget har avbruddene per yrkesaktivitet, og løsningen gir varselet RV_SØ_
 
 Det er ikke avklart om andre grunner til midlertidig avbrudd, for eksempel permisjon, skal telles sammen med avslagsdagene. Øystein Espedal og Jørgen Engesvold avklarer det. Hvilken regel som gjelder for en kombinert arbeidstaker og selvstendig næringsdrivende, og om avbruddet gir nytt skjæringstidspunkt, tar vi når vi støtter kombinerte og inaktive.
 
-Presiseringene om grunnlaget, korrigerte søknader og § 8-15 ble gjort 24. november 2026. Endringen om at Spesialist sperrer sending til beslutter, men ikke avkryssingen av varselet, ble gjort 30. november 2026.
+Presiseringene om grunnlaget, korrigerte søknader og § 8-15 ble gjort 24. november 2026. Endringen om at Spesialist sperrer sending til beslutter, men ikke avkryssingen av varselet, ble gjort 30. november 2026. Endringen om at løsningen ikke gir varsler, og at Spesialist legger på og deaktiverer RV_SØ_8, ble gjort 8. desember 2026 (navikt/sas-issues#486).
 
 ## Vurderte alternativer
 
@@ -46,7 +46,8 @@ Presiseringene om grunnlaget, korrigerte søknader og § 8-15 ble gjort 24. nove
 - **sp-avslagsdager lytter selv på sendte søknader.** Da må sp-avslagsdager sende `EndretGrunnlagForBeregning` når opphold kommer sent. Spleis vet allerede når en søknad endrer beregningen.
 - **Spleis sender sykdomstidslinja når den endres.** Da får Spleis en ny utgående kontrakt, og sp-avslagsdager må holde en kopi av tidslinjene i takt med Spleis.
 - **Bare dagtypene fra søknaden avgjør om dagen må vurderes.** Sykdomstidslinja i Spleis har allerede ferie og andre dagtyper per yrkesaktivitet, også etter overstyringer.
-- **Løsningen gir datoene for dagene til vurdering.** Da må Spleis bruke regelen eller datoene til noe den ikke eier. Et varsel per yrkesaktivitet er nok.
+- **Løsningen gir datoene for dagene til vurdering.** Da må Spleis bruke regelen eller datoene til noe den ikke eier. Spesialist slår uansett opp grunnlaget.
+- **Løsningen gir varslene, og Spleis legger dem på.** Spleis legger varselet bare på perioder som beregnes. Har en yrkesaktivitet bare en AUU i beregningsperioden, forsvinner varselet, avhengig av rekkefølgen periodene behandles i. Spesialist ser hele behandlingspakken når godkjenningsbehovet kommer (navikt/sas-issues#486).
 - **Spesialist sperrer også avkryssingen av varselet.** Varselet ligger på vedtaksperioden, mens grunnlaget kommer med godkjenningsbehovet. For medbehandlinger og nye behandlinger uten behov må Spesialist da finne det gjeldende grunnlaget for hele behandlingspakken. Sperren får likevel et hull når vedtaksperioden ennå ikke har fått noe behov. Sperren på godkjenning hindrer uansett at vedtaket fattes.
 - **En hendelseslogg per person, som i sp-andre-ytelser (ADR 0007).** Der er hendelsene saksbehandlers egne registreringer. Her er behovet et spørsmål fra Spleis, ikke en endring. For å få hendelser måtte sp-avslagsdager sammenligne hvert behov med forrige tilstand og holde en kopi av tidslinjene. Behovene for flere beregninger kommer i vilkårlig rekkefølge, så en versjon kunne blandet tidslinjer fra to beregninger. Svaret måtte også lagres for at en regelendring ikke skal endre gamle versjoner. Vurderingene og kildene får uansett bare nye rader.
 - **Et nytt grunnlag for hvert behov.** Da får hver beregning en ny ID selv om ingenting er endret, og det ser ut som behandlingene bygger på forskjellige grunnlag.
@@ -61,6 +62,6 @@ Presiseringene om grunnlaget, korrigerte søknader og § 8-15 ble gjort 24. nove
 - Spesialist og Speil henter dagene med oppgitt utlandsopphold, dagene til vurdering, kildene, vurderingene og avbruddene fra sp-avslagsdager med `grunnlagForLøpendeVilkårId` på endringen. Dagoversikten slutter å virke for vurderte dager når sp-avslagsdager er nede.
 - Spleis kan ikke se hvilke vurderinger en behandling bygde på, uten å spørre sp-avslagsdager.
 - sp-avslagsdager kan ikke svare på behovet når Spedisjon er nede. Behovet blir liggende til neste påminnelse.
-- Varselet `RV_SØ_8` («Utenlandsopphold oppgitt i perioden i søknaden») erstattes av varselet fra løsningen.
+- Spleis gir ikke lenger varselet `RV_SØ_8` («Utenlandsopphold oppgitt i perioden i søknaden») ut fra søknaden. Spesialist legger det på ut fra grunnlaget, med en ny tekst.
 - `RV_SØ_52` forkaster fortsatt selvstendige søknader med opphold i utlandet. Flex sender periodene med utlandsopphold også for selvstendige, så varselet fjernes i navikt/sas-issues#420.
 - Tekstene til RV_SØ_8, RV_SØ_57 og sperren i Speil skrives og godkjennes av Morten Jonassen Netland, Øystein Espedal og Jørgen Engesvold.
