@@ -61,10 +61,9 @@ Dersom du nå åpner `build.gradle.kts` med `Open` (som Project) i IntelliJ så 
 
 ## Legge til nye repos?
 
-Det enkleste er å kjøre `just oppdater-metaoppsett` (eller `./scripts/oppdater-metaoppsett.sh`) ettersom den selv vil innhente alle repos hvor `tbd` er owner,
-og dytte resultatet inn i `.meta.yaml` (den ekskluderer også noen repoer Team SAS ikke eier - se [scripts/oppdater-metaoppsett.sh](scripts/oppdater-metaoppsett.sh)).
+Kjør `just oppdater-metaoppsett` eller `./scripts/oppdater-metaoppsett.sh` fra rota av repoet. Skriptet henter alle repoer som Team SAS eier, og skriver dem til `.meta.yaml`. Noen repoer som Team SAS ikke eier, holdes utenfor. Se [scripts/oppdater-metaoppsett.sh](scripts/oppdater-metaoppsett.sh). Skriptet lager også `.gitignore` på nytt, slik at alle app-repoene blir ignorert. Begge filene havner i rota av repoet, uansett hvor du kjører skriptet fra.
 
-Så kjører du `meta git update` for å clone nye repositories. Om det er et gradle-prosjekt må den også legges inn i `settings.gradle`
+Så kjører du `meta git update` for å klone de nye repoene.
 
 ## Hvordan .... ?
 
