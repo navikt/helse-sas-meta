@@ -1,6 +1,7 @@
 .idea
 *.swp
 .pull-state
+.ignored
 /behovsakkumulator
 /dataprodukter
 /github-workflows
