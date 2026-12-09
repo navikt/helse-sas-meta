@@ -134,6 +134,26 @@ agent modell='claude-opus-5.5' *copilot-flagg:
     fi
     exec cplt "${cplt_flagg[@]}" -- "${copilot_flagg[@]}" {{ copilot-flagg }}
 
+# registrerer metarepoet og alle klonede repoer som Git-røtter i IntelliJ, så commit og push virker i alle (uten Gradle-import)
+[group('Verktøy')]
+idea-git:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd {{ quote(justfile_directory()) }}
+    mkdir -p .idea
+    {
+        echo '<?xml version="1.0" encoding="UTF-8"?>'
+        echo '<project version="4">'
+        echo '  <component name="VcsDirectoryMappings">'
+        echo '    <mapping directory="" vcs="Git" />'
+        for repo in $(jq -r '.projects | keys[]' .meta.yaml); do
+            if [ -d "$repo/.git" ]; then echo "    <mapping directory=\"\$PROJECT_DIR\$/$repo\" vcs=\"Git\" />"; fi
+        done
+        echo '  </component>'
+        echo '</project>'
+    } > .idea/vcs.xml
+    echo "Registrerte $(grep -c 'PROJECT_DIR' .idea/vcs.xml) repoer i .idea/vcs.xml. Åpne prosjektet på nytt i IntelliJ hvis endringen ikke vises."
+
 # setter opp alt for IntelliJ i alle repoene: SQL-kodehjelp og datakilder, navnekonvensjoner og norsk ordbok
 [group('beta: Eirik eksperimenterer')]
 idea *repoer: (idea-sql repoer) (idea-navnekonvensjoner repoer) (idea-ordbok repoer)
