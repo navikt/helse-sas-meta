@@ -1,5 +1,5 @@
 ---
-status: til vurdering
+status: akseptert
 ---
 
 # sp-andre-ytelser lagrer saksbehandlers endringer som hendelser per yrkesaktivitet
@@ -199,7 +199,7 @@ Det fikser samtidighetsfeilen, men hendelsen viser fortsatt ikke hva saksbehandl
 
 - Konflikten er grov. To saksbehandlere som endrer ulike dager for samme yrkesaktivitet, får 409. Det skjer sjelden, fordi saken er tildelt én saksbehandler.
 - Hele strømmen lastes for hver lagring og hvert behov. En strøm gjelder én person og én yrkesaktivitet, så den er liten.
-- Hendelsene i `data_json` må migreres fra dager til endringer, eller leses i begge formatene. Dagens UUID-`versjon` blir både `versjonId` og `handlingId` på de migrerte hendelsene, fordi Spleis har den som versjon og Spesialist har den som handling. Nye hendelser får to ulike UUID-er. Spleis og Speil trenger ingen endring.
+- Hendelsene i `data_json` migreres fra dager til endringer, slik at koden bare leser én form. Dagens UUID-`versjon` blir både `versjonId` og `handlingId` på de migrerte hendelsene, fordi Spleis har den som versjon og Spesialist har den som handling. Nye hendelser får to ulike UUID-er. Spleis og Speil trenger ingen endring.
 - Speil sender endringer i stedet for dager når saksbehandler lagrer. Specen i navikt/sas-issues#103 må oppdateres.
 - Løsningen til Spleis må ta med yrkesaktiviteten og versjon-ID-en også når ingen dager i perioden har ytelser. I dag filtrerer `GraderteAndreYtelserBehovRiver` bort yrkesaktiviteter uten dager, og da mister Spleis versjonen som fjernet ytelsene.
-- ADR 0013 blir delvis erstattet når denne ADR-en aksepteres.
+- ADR 0013 er delvis erstattet: vurderingen lagres ikke lenger på dagen.

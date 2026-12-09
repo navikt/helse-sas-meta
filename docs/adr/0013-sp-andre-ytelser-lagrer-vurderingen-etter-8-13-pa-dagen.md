@@ -1,3 +1,7 @@
+---
+status: delvis erstattet av ADR 0029
+---
+
 # sp-andre-ytelser lagrer vurderingen etter § 8-13 andre ledd på dagen og sender ikke subsumsjoner
 
 Når saksbehandler fordeler en dag med graderte andre ytelser, er det en subsumsjon etter folketrygdloven § 8-13 andre ledd: sykepengenes størrelse beregnes ut fra inntektstapet. sp-andre-ytelser lagrer vurderingen på hver dag i hendelsen (`data_json`), ved siden av fordelingen og begrunnelsen. Vurderingen har vilkårskoden `GRADERT_ANNEN_YTELSE_REDUSERER_UTMÅLING`, en lovreferanse og tidspunktet. Saksbehandler og tidspunktet for endringen står allerede på hendelsen. sp-andre-ytelser sender ingen `subsumsjon`-meldinger.
