@@ -52,10 +52,10 @@ Meldingen skal være luftig: tom linje mellom hver epic og hver endring, og to t
 Mal:
 
 ```
-:newspaper: *Ukas endringer i SAS – uke <ukenummer> (<fra>–<til>)*
+📰 *Ukas endringer i SAS – uke <ukenummer> (<fra>–<til>)*
 
 
-:rocket: *Epics*
+🚀 *Epics*
 
 *<Epicnavn på vanlig norsk>* – 10 av 12 oppgaver ferdig
 <hva som ble ferdig og hva det betyr>.
@@ -64,22 +64,22 @@ Mal:
 <hva som ble ferdig og hva det betyr>.
 
 
-:sparkles: *Annet nytt for brukerne*
+✨ *Annet nytt for brukerne*
 
-:bug: <endring>
+🐛 <endring>
 
-:lipstick: <endring>
-
-
-:hammer_and_wrench: *Under panseret*
-
-:recycle: <teknisk endring og hvorfor den er nyttig>
+💄 <endring>
 
 
-:robot_face: <antall> automatiske avhengighetsoppdateringer<, og major-oppgraderinger av X og Y>.
+🛠️ *Under panseret*
+
+♻️ <teknisk endring og hvorfor den er nyttig>
+
+
+🤖 <antall> automatiske avhengighetsoppdateringer<, og major-oppgraderinger av X og Y>.
 ```
 
-Hver endring under «Annet nytt for brukerne» og «Under panseret» starter med Slack-koden for gitmojien som beskriver hva vi gjorde, slik commitene bruker den: `:sparkles:` ny funksjon, `:bug:` feilretting, `:lipstick:` utseende, `:zap:` ytelse, `:lock:` sikkerhet, `:rocket:` slått på eller deployet, `:fire:` fjernet, `:recycle:` omskrevet, `:wrench:` konfigurasjon og drift, `:construction_worker:` bygg og CI, `:card_file_box:` database, `:arrow_up:` oppgradering. Én emoji per endring.
+Hver endring under «Annet nytt for brukerne» og «Under panseret» starter med gitmojien som beskriver hva vi gjorde, slik commitene bruker den: ✨ ny funksjon, 🐛 feilretting, 💄 utseende, ⚡️ ytelse, 🔒️ sikkerhet, 🚀 slått på eller deployet, 🔥 fjernet, ♻️ omskrevet, 🔧 konfigurasjon og drift, 👷 bygg og CI, 🗃️ database, ⬆️ oppgradering. Én emoji per endring.
 
 Gi epicene navn som en saksbehandler forstår: «Sykepengegrunnlaget fastsettes i en egen app», ikke tittelen på specen ordrett. Unngå appnavn der de ikke hjelper leseren; når du trenger dem, si hva appen gjør. Hold hver epic og hver endring til én eller to setninger, og hele meldingen til omtrent en skjermlengde.
 
