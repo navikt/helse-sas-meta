@@ -112,6 +112,28 @@ biblioteksbruk:
 finnfnr:
     @meta --parallel exec -- sh -c "git log -p | grep -E '\b[0-9]{11}\b' || true"
 
+# starter Copilot i cplt med tilgang til sas-issues og gjenstaende, skillene fra gjenstaende og Kafka og Postgres for tester (f.eks. `just agent claude-sonnet-5.5`)
+[group('Copilot')]
+agent modell='claude-opus-5.5' *copilot-flagg:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cplt_flagg=(--yes)
+    copilot_flagg=(--model {{ quote(modell) }})
+    for repo in sas-issues gjenstaende; do
+        [ -d "$repo/.git" ] && cplt_flagg+=(--repo-dir "$repo")
+    done
+    [ -d gjenstaende/.github/skills ] && copilot_flagg+=(--add-dir gjenstaende)
+    if command -v docker >/dev/null && docker info >/dev/null 2>&1; then
+        docker inspect test-kafka >/dev/null 2>&1 || docker run -d --rm --name test-kafka -p 9092:9092 apache/kafka-native:3.9.1 >/dev/null
+        docker inspect test-postgres >/dev/null 2>&1 || docker run -d --rm --name test-postgres -e POSTGRES_PASSWORD=test -p 5432:5432 postgres:18-alpine >/dev/null
+        export TEST_KAFKA_BOOTSTRAP_SERVERS=localhost:9092
+        export TEST_POSTGRES_JDBC_URL="jdbc:postgresql://localhost:5432/postgres?user=postgres&password=test"
+        cplt_flagg+=(--pass-env TEST_KAFKA_BOOTSTRAP_SERVERS --pass-env TEST_POSTGRES_JDBC_URL --allow-localhost 9092 --allow-localhost 5432)
+    else
+        echo "Fant ikke Docker. Starter uten Kafka og Postgres for tester."
+    fi
+    exec cplt "${cplt_flagg[@]}" -- "${copilot_flagg[@]}" {{ copilot-flagg }}
+
 # setter opp alt for IntelliJ i alle repoene: SQL-kodehjelp og datakilder, navnekonvensjoner og norsk ordbok
 [group('beta: Eirik eksperimenterer')]
 idea *repoer: (idea-sql repoer) (idea-navnekonvensjoner repoer) (idea-ordbok repoer)

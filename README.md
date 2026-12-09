@@ -55,6 +55,8 @@ cplt config set --local sandbox.repo_dirs sas-issues
 
 Innstillingen lagres bare hos deg, i `~/.config/cplt/local/`, og ikke i repoet. Den gjelder fra neste gang du starter cplt.
 
+Du kan også starte Copilot med `just agent`. Da får agenten tilgang til `sas-issues` og `gjenstaende` og laster skillene fra `gjenstaende`. Har du Docker, starter oppskriften også Kafka og Postgres, som testene kan bruke. Standardmodellen er Claude Opus. Du velger en annen modell med `just agent <modell>`, og flere flagg til Copilot legger du til etter modellen, for eksempel `just agent claude-opus-5.5 --resume`.
+
 En kort guide til hvordan teamet bruker Copilot, cplt og nav-pilot står på [whiteboardet](https://sas-whiteboard.ansatt.nav.no/copilot-i-team-sas.html). Den er skrevet for teammedlemmer, ikke for agenter.
 
 Dersom du nå åpner `build.gradle.kts` med `Open` (som Project) i IntelliJ så får du alle komponentene inn i ett IntelliJ-oppsett.
