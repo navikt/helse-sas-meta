@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Samler commits og issues fra forrige hele uke (mandag 00:00 til mandag 00:00, lokal tid)
 // i alle repoene i .meta.yaml, og skriver et kompakt Markdown-grunnlag gruppert etter epic til stdout.
-// Krever at `just pull` er kjørt etter at uka var slutt; skriptet henter ikke fra origin selv.
+// Henter ikke fra origin selv: hvert repo må være hentet etter at uka var slutt, for eksempel med `just pull`.
+// Det sjekkes mot når FETCH_HEAD sist ble skrevet.
 //
 //   node .github/skills/ukas-endringer/hent-endringer.mjs
 //   node .github/skills/ukas-endringer/hent-endringer.mjs --fra 2026-11-23 --til 2026-11-30
@@ -14,7 +15,6 @@ import { parseArgs, promisify } from "node:util";
 
 const exec = promisify(execFile);
 const META_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const PULL_STATE = join(META_ROOT, ".pull-state");
 const ISSUE_REPO = "navikt/sas-issues";
 const ISSUE_REF = /navikt\/sas-issues#(\d+)/g;
 const BOTS = ["dependabot", "github-actions", "renovate"];
@@ -69,15 +69,17 @@ function forrigeUke() {
 const dato = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const tid = (d) => `${dato(d)} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 
-function sjekkPull(til) {
-  if (!existsSync(PULL_STATE)) {
-    return "Fant ikke .pull-state. Kjør `just pull` fra helse-sas-meta og prøv igjen.";
-  }
-  const sist = statSync(PULL_STATE).mtime;
-  if (sist < til) {
-    return `\`just pull\` ble sist kjørt ${tid(sist)}, før uka var slutt (${tid(til)}). Kjør \`just pull\` og prøv igjen.`;
-  }
-  return null;
+async function sistHentet(sti) {
+  const r = await run("git", ["rev-parse", "--path-format=absolute", "--git-path", "FETCH_HEAD"], { cwd: sti });
+  const fil = r.stdout.trim();
+  return r.ok && existsSync(fil) ? statSync(fil).mtime : null;
+}
+
+async function sjekkPull(alle, til) {
+  const hentet = await pool(alle, 16, ([, sti]) => sistHentet(sti));
+  const gamle = alle.filter((_, i) => !hentet[i] || hentet[i] < til).map(([navn]) => navn);
+  if (!gamle.length) return null;
+  return `Disse repoene er ikke hentet fra origin etter at uka var slutt (${tid(til)}): ${gamle.join(", ")}. Kjør \`just pull\` fra helse-sas-meta og prøv igjen.`;
 }
 
 function repoer() {
@@ -195,13 +197,13 @@ async function main() {
   const til = args.til ? lokalMidnatt(args.til) : standardTil;
   const iVindu = (t) => t && new Date(t) >= fra && new Date(t) < til;
 
-  const pullFeil = args["uten-pull-sjekk"] ? null : sjekkPull(til);
+  const alle = repoer();
+  const pullFeil = args["uten-pull-sjekk"] ? null : await sjekkPull(alle, til);
   if (pullFeil) {
     console.error(pullFeil);
     process.exit(2);
   }
 
-  const alle = repoer();
   const alleCommits = (await pool(alle, 16, (r) => commits(r, fra, til))).flat();
   const folk = alleCommits.filter((c) => !c.bot);
   const boter = alleCommits.filter((c) => c.bot);

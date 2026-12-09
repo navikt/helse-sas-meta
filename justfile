@@ -6,10 +6,10 @@ meta_project := file_name(justfile_directory())
 default:
     @just --list --unsorted
 
-# puller alle repoene, også metarepoet, og viser nye commits siden forrige `just pull`
+# puller alle repoene, også metarepoet, og viser commitene som kom inn fra origin
 [group('Git')]
 pull:
-    @{{ justfile_directory() }}/scripts/pull-and-describe.sh
+    @meta --parallel exec -- sh -c 'forrige=$(git rev-parse HEAD) && git pull -q --all --rebase --autostash && git --no-pager log --oneline "$forrige..@{u}"'
 
 # puller alle repoene, også metarepoet, uten utskrift, bortsett fra hvilke som feilet
 [group('Git')]

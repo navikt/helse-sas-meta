@@ -14,7 +14,7 @@ Lager en Slack-melding om hva teamet fikk til forrige hele uke, mandag 00:00 til
 node .github/skills/ukas-endringer/hent-endringer.mjs > /tmp/changelog-grunnlag.md
 ```
 
-Skriptet leser commits på hovedgrenen fra origin i alle repoene i `.meta.yaml`. Det henter ikke selv, så det krever at `just pull` er kjørt etter at uka var slutt, og sjekker det mot tidspunktet `.pull-state` ble skrevet. Avslutter skriptet med kode 2, stopper du og ber brukeren kjøre `just pull` fra helse-sas-meta. Kjør skriptet på nytt når brukeren sier det er gjort. Bruk `--uten-pull-sjekk` bare når brukeren ber om det.
+Skriptet leser commits på hovedgrenen fra origin i alle repoene i `.meta.yaml`. Det henter ikke selv, så hvert repo må være hentet fra origin etter at uka var slutt, for eksempel med `just pull`. Skriptet sjekker det mot når `FETCH_HEAD` sist ble skrevet i hvert repo. Den filen skriver både `git fetch` og `git pull`. Avslutter skriptet med kode 2, stopper du og ber brukeren kjøre `just pull` fra helse-sas-meta. Kjør skriptet på nytt når brukeren sier det er gjort. Bruk `--uten-pull-sjekk` bare når brukeren ber om det.
 
 Brukeren kan be om en annen uke: `--fra 2026-11-23 --til 2026-11-30` (`--til` er dagen etter siste dag).
 
