@@ -196,6 +196,10 @@ _Unngå_: Etterlevelse, hjemmel (hjemmelen er bare lovreferansen), subsumsjon om
 Hvilken lovregel en vurdering eller beregning bygger på: lov, paragraf, avsnitt, setning, bokstav og datoen regelen gjelder fra. Domenetjenestene lagrer lovreferansen og utfallet sammen med vurderingen. Fakta som regelen er brukt på, finnes allerede i vurderingen og gjentas ikke.
 _Unngå_: Hjemmel, ledd og punktum (bruk avsnitt og setning), subsumsjon
 
+**Fullmakt**:
+En aktiv rett en person har gitt en annen person til å representere seg overfor Nav på temaet sykepenger, enten bare med innsyn eller også med rett til å søke og klage. Fullmakt er ikke vergemål eller fremtidsfullmakt.
+_Unngå_: Representasjon (dekker også vergemål), fullmaktsforhold
+
 ### Dialogmeldinger
 
 **Dialogmelding**:
