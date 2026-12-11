@@ -11,6 +11,6 @@ printf '%s' "$repos" \
   > .meta.yaml
 
 {
-  printf '%s\n' .idea '*.swp' .pull-state
+  printf '%s\n' .idea '*.swp' .pull-state .ignored
   jq -r '.projects | keys[] | "/" + .' .meta.yaml
 } > .gitignore
