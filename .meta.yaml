@@ -61,7 +61,6 @@
     "spotlight": "git@github.com:navikt/helse-spotlight.git",
     "spout": "git@github.com:navikt/helse-spout.git",
     "spre": "git@github.com:navikt/helse-spre.git",
-    "spredning": "git@github.com:navikt/helse-spredning.git",
     "spregulering": "git@github.com:navikt/helse-spregulering.git",
     "sprinter": "git@github.com:navikt/helse-sprinter.git",
     "sprute": "git@github.com:navikt/helse-sprute.git",
