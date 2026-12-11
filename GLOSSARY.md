@@ -168,6 +168,14 @@ _Unngå_: Forkasting
 At Spleis kaster ut vedtaksperioden, så den må behandles i Infotrygd. En forkastet vedtaksperiode får ikke vedtak i Spleis.
 _Unngå_: Avslag
 
+**Funksjonell feil**:
+Et forhold i saken som Spleis ikke kan behandle, og som fører til forkasting av vedtaksperioden. Har vedtaksperioden fått vedtak og kan ikke forkastes, blir forholdet et varsel til saksbehandler i stedet.
+_Unngå_: Error, feil (alene)
+
+**Varselkode**:
+Koden som sier hvilket varsel eller hvilken funksjonell feil det gjelder, for eksempel `RV_SØ_39`. Samme kode kan være et varsel i én sak og en funksjonell feil i en annen.
+_Unngå_: Feilkode, varsel-ID
+
 **Behandlingspakke**:
 Behandlingen som skal godkjennes, og behandlingene i samme sykefraværstilfelle som starter før den slutter, på tvers av yrkesaktiviteter. Varsler og totrinnsvurdering vurderes for hele pakken samlet.
 _Unngå_: Sykefraværstilfelle (det er sykefraværet, ikke behandlingene)
