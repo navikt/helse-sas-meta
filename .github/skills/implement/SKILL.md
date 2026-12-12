@@ -10,11 +10,11 @@ Specs are GitHub issues in `navikt/sas-issues` labelled `spec-issue`, with their
 
 Resolve old Markdown spec and ticket paths to their migrated GitHub issues as described in `docs/agents/issue-tracker.md`.
 
-The code itself lives in the app repo(s) checked out underneath sas-meta, named on the ticket's **Repo** line. Each app repo is its own git repository.
+The code itself lives in the app repo(s) checked out underneath sas-meta, named on the ticket's **Repo** line. Each app repo is its own git repository, and its instructions are not loaded into your context. Before proposing seams, read the app repo's `AGENTS.md` and its coding standards: `CODING_STANDARDS.md`, or `.github/copilot-instructions.md` where that file is missing.
 
 Before you start, ask the user who else is working on the issue. Look each person up in `docs/agents/team.json` (see `docs/agents/team.md`). Then assign the issue to the user and to every person who has a GitHub username (`--add-assignee @me,<github>,...`). Everyone named, including people without a username, is a co-author of every commit. Tick off the acceptance criteria you've met in the issue body.
 
-Call the Skill tool with "tdd" where possible, at pre-agreed seams. Propose the seams following `## Tester` in `CODING_STANDARDS.md` (logic on the domain object, the repository against the database, the river at smoke level). List the seams in a chat message, each with the tests planned there, and end the turn: the user's reply confirms them before the first test.
+Call the Skill tool with "tdd" where possible, at pre-agreed seams. Propose the seams following the testing section of those coding standards (in `CODING_STANDARDS.md`, `## Tester`: logic on the domain object, the repository against the database, the river at smoke level). List the seams in a chat message, each with the tests planned there, and end the turn: the user's reply confirms them before the first test.
 
 Compile regularly, run single test classes regularly, and run the full test suite of the affected modules once at the end.
 
@@ -29,4 +29,4 @@ git fetch -q "$(git remote get-url origin | sed -E 's#^git@[^:]+:#https://github
 git log --oneline --cherry-mark --right-only FETCH_HEAD...<last-sha>
 ```
 
-`=` marks a commit that is on `main`, also after a rebase. `+` can still be a rebased copy whose surrounding lines changed: find the commit with the same subject in `git log FETCH_HEAD --format='%h %s' -n 50` and compare `git diff -U0 <sha>~ <sha> | grep -v '^@@\|^index '` for both. Identical output means the commit is on `main`. Name the commits by their SHAs on `main`. Once every commit is on `main` and every criterion is met, comment with a short summary and the commits, then close the issue.
+`=` marks a commit that is on `main`, also after a rebase. Empty output means every commit is already in `main`'s history (a fast-forward push). `+` can still be a rebased copy whose surrounding lines changed: find the commit with the same subject in `git log FETCH_HEAD --format='%h %s' -n 50` and compare `git diff -U0 <sha>~ <sha> | grep -v '^@@\|^index '` for both. Identical output means the commit is on `main`. Name the commits by their SHAs on `main`. Once every commit is on `main` and every criterion is met, comment with a short summary and the commits, then close the issue.
