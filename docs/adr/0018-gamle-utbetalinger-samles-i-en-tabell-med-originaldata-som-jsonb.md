@@ -1,4 +1,10 @@
+---
+status: erstattet av ADR 0032
+---
+
 # Gamle utbetalinger samles i én tabell med originaldataene som jsonb
+
+> Erstattet av ADR 0032. Spøkelse henter alle vedtak fra spleis-api, også gamle utbetalinger, og den nye tabellen lages ikke.
 
 **Forfattere:** Martin Remøy Solheim (@MartinMekk)
 
