@@ -22,7 +22,9 @@ Accept an optional list of contributing developers by name or handle, for exampl
    describes the final result, not intermediate approaches that were discarded.
 3. Resolve issue references and co-authors, then validate the subject length,
    issue references and trailers.
-4. Perform only the requested Git action. Rewriting history or pushing requires
+4. Perform only the requested Git action, with the repo's Git hooks running. When
+   the sandbox blocks a hook, skip only that hook and tell the user which one.
+   Rewriting history or pushing requires
    explicit user authorization. After a squash, verify that the new commit has
    the original tip's tree and the intended parent. After any commit, inspect
    the stored message and status to confirm its scope and attribution.
