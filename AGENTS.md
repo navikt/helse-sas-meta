@@ -24,6 +24,8 @@ Skriv `GLOSSARY.md`, ADR-er i `docs/adr/` og specer og tickets i `navikt/sas-iss
 
 Følg [gitmoji-commit](.github/skills/gitmoji-commit/SKILL.md) når du skriver commit-meldinger, committer eller squasher commits.
 
+Push aldri. Brukeren pusher selv, og du skal heller ikke foreslå å pushe.
+
 ## Lærdom
 
 Skriv lærdom som skal gjelde senere økter, inn i repoet: konvensjoner i `AGENTS.md` eller en skill, domenekunnskap i `GLOSSARY.md` eller en ADR. Copilot-minne er skrudd av for sas-meta, så bruk aldri `store_memory` eller `vote_memory`.
